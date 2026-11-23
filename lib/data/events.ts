@@ -301,6 +301,16 @@ export const GAME_EVENTS: GameEvent[] = [
     href: "/champions#tourn-san-antonio",
   },
   {
+    id: "tourn-johannesburg",
+    title: "Johannesburg Special Championships",
+    game: "Scarlet & Violet",
+    kind: "tournament",
+    startDate: "2027-02-27",
+    endDate: "2027-02-28",
+    detail: "Play! Pokémon Special Championships — VGC. Johannesburg, South Africa.",
+    href: "/champions#tourn-johannesburg",
+  },
+  {
     id: "tourn-santiago",
     title: "Santiago Regional Championships",
     game: "Scarlet & Violet",

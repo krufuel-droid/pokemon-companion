@@ -111,52 +111,52 @@ export const REGULATION = {
 export const META_PICKS: MetaPick[] = [
   {
     name: "Rillaboom",
-    note: "Still the #1 most-used Pokémon in Regulation M-C at 44.6% usage — Grassy Surge, Fake Out, and priority Grassy Glide — though its lead narrowed after Gdańsk.",
+    note: "Still the #1 most-used Pokémon in Regulation M-C at 44.5% usage — Grassy Surge, Fake Out, and priority Grassy Glide; it was on Masahiro Taoka's LAIC-winning team too.",
   },
   {
     name: "Sneasler",
-    note: "40.6% usage — up to #2 after Gdańsk; Dire Claw and Fake Out pressure every team preview.",
+    note: "41.2% usage — holds #2 after LAIC; Dire Claw and Fake Out pressure every team preview.",
   },
   {
     name: "Incineroar",
-    note: "39.9% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; slips to #3 as Sneasler climbs.",
-  },
-  {
-    name: "Garchomp",
-    note: "34.4% usage — Mega Garchomp Z headlined back-to-back Regional wins (Frankfurt and Brisbane), and usage surged after Nice.",
+    note: "40.3% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; holds #3, and anchored Taoka's LAIC-winning team.",
   },
   {
     name: "Kingambit",
-    note: "32.9% usage — Sucker Punch + Kowtow Cleave win condition.",
+    note: "33.7% usage — climbs to #4 after LAIC; Sucker Punch + Kowtow Cleave win condition.",
+  },
+  {
+    name: "Garchomp",
+    note: "32.6% usage — slips to #5 as Kingambit climbs; Mega Garchomp Z headlined back-to-back Regional wins (Frankfurt and Brisbane).",
   },
   {
     name: "Raichu",
-    note: "26.2% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
+    note: "26.5% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
   },
   {
     name: "Charizard",
-    note: "24.6% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
+    note: "23.9% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
   },
   {
-    name: "Gholdengo",
-    note: "20.4% usage — Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
+    name: "Basculegion",
+    note: "20.7% usage — jumps to #8 after LAIC; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
   },
   {
     name: "Eternal Flower Floette",
     speciesName: "Floette",
-    note: "18.6% usage in its Eternal Flower form — a fast Fairy-type special attacker; up to #9 after Gdańsk.",
+    note: "19.5% usage in its Eternal Flower form — a fast Fairy-type special attacker; holds #9.",
   },
   {
-    name: "Basculegion",
-    note: "18.5% usage — up to #10; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
+    name: "Gholdengo",
+    note: "19.4% usage — slips to #10; Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
   },
   {
     name: "Archaludon",
-    note: "18.4% usage — Electro Shot setup tank; part of the Nice-winning rain team, now #11 as Floette and Basculegion climb past it.",
+    note: "18.0% usage — Electro Shot setup tank; part of both the Nice-winning rain team and Taoka's LAIC-winning team.",
   },
   {
     name: "Salamence",
-    note: "15.6% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; usage has dipped since its Baltimore win.",
+    note: "17.1% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; usage ticked back up after LAIC, though it still holds #12.",
   },
 ];
 
@@ -328,12 +328,12 @@ export const PLAYERS_TO_WATCH: PlayerToWatch[] = [
   },
   {
     name: "Paul Chua",
-    tagline: "All-time #3 · 647 pts · $65,000 earned",
-    bio: "One of the most consistent competitors in VGC history — top-3 all-time in both points and career earnings.",
+    tagline: "All-time #4 · 647 pts · $65,000 earned",
+    bio: "One of the most consistent competitors in VGC history — top-4 all-time in both points and career earnings.",
   },
   {
     name: "Joseph Ugarte",
-    tagline: "All-time #4 · 643 pts · Baltimore & Louisville Regional Champion",
+    tagline: "All-time #3 · 652 pts · Baltimore & Louisville Regional Champion",
     bio: "Won the first Regulation M-C official event over 1,081 trainers with sand + Psychic Terrain, then won Louisville back-to-back for his fourth Regional title, and regularly breaks down his own tournament runs on his channel.",
     socials: {
       x: "https://x.com/JoeUX9",
@@ -342,18 +342,18 @@ export const PLAYERS_TO_WATCH: PlayerToWatch[] = [
   },
   {
     name: "Alex Gómez Berna",
-    tagline: "All-time #5 · 629 pts",
+    tagline: "All-time #5 · 635 pts",
     bio: "Spain's top-ranked VGC competitor and a fixture of European top cuts.",
   },
   {
     name: "Eduardo Cunha",
-    tagline: "All-time #6 · 513 pts · Nice Regional finalist",
+    tagline: "All-time #7 · 513 pts · Nice Regional finalist",
     bio: "Took 2nd at Nice (Oct 2026) with a Perish Song core of Primarina + Mega Gengar alongside Mega Garchomp Z, falling to Louis Fontvieille's rain team in the final.",
   },
   {
     name: "Marco Hemantha Kaludura Silva",
-    tagline: "#2 all-time earnings · $81,500",
-    bio: "The second-highest earner in VGC history (507 all-time points) — a threat at every International he enters.",
+    tagline: "#2 all-time earnings · $83,500",
+    bio: "The second-highest earner in VGC history (519 all-time points) — a threat at every International he enters.",
   },
   {
     name: "Brady Smith",
@@ -427,7 +427,6 @@ export function hasPlayerProfile(name: string): boolean {
 export const EVENT_FINDER_URL = "https://championships.pokemon.com/en-us/events";
 
 export const UPCOMING_TOURNAMENTS: UpcomingTournament[] = [
-  { id: "tourn-laic", name: "Latin America International Championships", dates: "Nov 20–22", kind: "International" },
   { id: "tourn-stuttgart", name: "Stuttgart Regional Championships", dates: "Nov 28–29", kind: "Regional" },
   { id: "tourn-las-vegas", name: "Las Vegas Regional Championships", dates: "Dec 4–6", kind: "Regional" },
   // ---- 2027 season, announced on the official event finder (checked Oct 2026) ----
@@ -439,6 +438,7 @@ export const UPCOMING_TOURNAMENTS: UpcomingTournament[] = [
   { id: "tourn-seattle", name: "Seattle Regional Championships", dates: "Feb 5–7", kind: "Regional" },
   { id: "tourn-euic", name: "Europe International Championships", dates: "Feb 19–21", kind: "International" },
   { id: "tourn-san-antonio", name: "San Antonio Regional Championships", dates: "Feb 26–28", kind: "Regional" },
+  { id: "tourn-johannesburg", name: "Johannesburg Special Championships", dates: "Feb 27–28", kind: "Special" },
   { id: "tourn-santiago", name: "Santiago Regional Championships", dates: "Feb 27–28", kind: "Regional" },
   { id: "tourn-rio-de-janeiro", name: "Rio de Janeiro Regional Championships", dates: "Mar 6–7", kind: "Regional" },
   { id: "tourn-toronto", name: "Toronto Regional Championships", dates: "Apr 2–4", kind: "Regional" },
@@ -476,6 +476,61 @@ export interface TournamentResult {
 }
 
 export const TOURNAMENT_RESULTS: TournamentResult[] = [
+  {
+    name: "Latin America International Championships",
+    dates: "Nov 20–22, 2026",
+    kind: "International",
+    winner: "Masahiro Taoka",
+    winningTeam: "Mega Gengar + Mega Swampert",
+    runnerUp: "Emilio Forbes",
+    pickKey: "tourn-laic",
+    team: [
+      {
+        name: "Swampert",
+        form: "Mega Swampert",
+        ability: "Torrent",
+        item: "Swampertite",
+        nature: "Adamant",
+        moves: ["Wave Crash", "High Horsepower", "Ice Punch", "Protect"],
+      },
+      {
+        name: "Archaludon",
+        ability: "Stamina",
+        item: "Leftovers",
+        nature: "Calm",
+        moves: ["Draco Meteor", "Electro Shot", "Snarl", "Protect"],
+      },
+      {
+        name: "Politoed",
+        ability: "Drizzle",
+        item: "Sitrus Berry",
+        nature: "Bold",
+        moves: ["Weather Ball", "Perish Song", "Hypnosis", "Protect"],
+      },
+      {
+        name: "Incineroar",
+        ability: "Intimidate",
+        item: "Chople Berry",
+        nature: "Relaxed",
+        moves: ["Flare Blitz", "Parting Shot", "Fake Out", "Protect"],
+      },
+      {
+        name: "Rillaboom",
+        ability: "Grassy Surge",
+        item: "Occa Berry",
+        nature: "Relaxed",
+        moves: ["Grassy Glide", "U-turn", "Fake Out", "Protect"],
+      },
+      {
+        name: "Gengar",
+        form: "Mega Gengar",
+        ability: "Cursed Body",
+        item: "Gengarite",
+        nature: "Modest",
+        moves: ["Shadow Ball", "Sludge Bomb", "Perish Song", "Protect"],
+      },
+    ],
+  },
   {
     name: "Buenos Aires Special Championships",
     dates: "Nov 14–15, 2026",
