@@ -32,7 +32,7 @@ interface LearnsetFile {
  * Bump this whenever public/learnsets/*.json are regenerated so browsers
  * fetch fresh data instead of a stale cached copy.
  */
-const LEARNSET_VERSION = 2;
+const LEARNSET_VERSION = 3;
 
 const CATEGORY_BADGE: Record<string, string> = {
   Physical: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
