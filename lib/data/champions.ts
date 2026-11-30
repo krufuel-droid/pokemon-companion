@@ -427,7 +427,6 @@ export function hasPlayerProfile(name: string): boolean {
 export const EVENT_FINDER_URL = "https://championships.pokemon.com/en-us/events";
 
 export const UPCOMING_TOURNAMENTS: UpcomingTournament[] = [
-  { id: "tourn-stuttgart", name: "Stuttgart Regional Championships", dates: "Nov 28–29", kind: "Regional" },
   { id: "tourn-las-vegas", name: "Las Vegas Regional Championships", dates: "Dec 4–6", kind: "Regional" },
   // ---- 2027 season, announced on the official event finder (checked Oct 2026) ----
   { id: "tourn-atlanta", name: "Atlanta Regional Championships", dates: "Jan 15–17", kind: "Regional" },
@@ -476,6 +475,62 @@ export interface TournamentResult {
 }
 
 export const TOURNAMENT_RESULTS: TournamentResult[] = [
+  {
+    name: "Stuttgart Regional Championships",
+    dates: "Nov 28–29, 2026",
+    kind: "Regional",
+    winner: "Koen van Cann",
+    winningTeam: "Mega Salamence + Mega Raichu Y",
+    runnerUp: "Frederik Nielsen",
+    pickKey: "tourn-stuttgart",
+    team: [
+      {
+        name: "Sneasler",
+        ability: "Unburden",
+        item: "Grassy Seed",
+        nature: "Adamant",
+        moves: ["Protect", "Dire Claw", "Close Combat", "Acrobatics"],
+      },
+      {
+        name: "Salamence",
+        form: "Mega Salamence",
+        ability: "Intimidate",
+        item: "Salamencite",
+        nature: "Timid",
+        moves: ["Protect", "Hyper Voice", "Draco Meteor", "Tailwind"],
+      },
+      {
+        name: "Raichu",
+        form: "Mega Raichu Y",
+        ability: "Lightning Rod",
+        item: "Raichunite Y",
+        nature: "Timid",
+        moves: ["Protect", "Zap Cannon", "Focus Blast", "Fake Out"],
+      },
+      {
+        name: "Rillaboom",
+        ability: "Grassy Surge",
+        item: "Miracle Seed",
+        nature: "Adamant",
+        moves: ["Wood Hammer", "U-turn", "Grassy Glide", "Fake Out"],
+      },
+      {
+        name: "Kingambit",
+        ability: "Defiant",
+        item: "Life Orb",
+        nature: "Adamant",
+        moves: ["Protect", "Kowtow Cleave", "Sucker Punch", "Swords Dance"],
+      },
+      {
+        name: "Arcanine",
+        form: "Hisuian Arcanine",
+        ability: "Rock Head",
+        item: "Focus Sash",
+        nature: "Jolly",
+        moves: ["Protect", "Flare Blitz", "Head Smash", "Extreme Speed"],
+      },
+    ],
+  },
   {
     name: "Latin America International Championships",
     dates: "Nov 20–22, 2026",
