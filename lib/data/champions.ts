@@ -97,13 +97,13 @@ export interface FollowLink {
 }
 
 /** Honest "as of" label shown on the page — this file is updated by hand. */
-export const SNAPSHOT_DATE = "November 2026";
+export const SNAPSHOT_DATE = "December 2026";
 
 export const REGULATION = {
-  name: "Regulation M-C",
-  dates: "September 9 – December 2, 2026",
-  detail: "231 species legal · 82 Mega Evolutions",
-  note: "The second Champions regulation set. Megas define the format — knowing when to Mega Evolve, and which one to choose, is the format's defining skill.",
+  name: "Regulation M-D",
+  dates: "December 2, 2026 – March 3, 2027",
+  detail: "254 species legal · 85 Mega Evolutions",
+  note: "The third Champions regulation set — additive over M-C, adding 24 Pokémon (including the first sub-legendaries: Heatran, Latias, Latios and the Regis) and four new Mega Evolutions. Megas still define the format — knowing when to Mega Evolve, and which one to choose, is the format's defining skill.",
 };
 
 /** Doubles meta staples (Champions' main competitive format), ordered by
@@ -111,52 +111,52 @@ export const REGULATION = {
 export const META_PICKS: MetaPick[] = [
   {
     name: "Rillaboom",
-    note: "Still the #1 most-used Pokémon in Regulation M-C at 44.5% usage — Grassy Surge, Fake Out, and priority Grassy Glide; it was on Masahiro Taoka's LAIC-winning team too.",
+    note: "Still the #1 most-used Pokémon in the final Regulation M-C rankings at 46.0% usage — Grassy Surge, Fake Out, and priority Grassy Glide; it was on Masahiro Taoka's LAIC-winning team too.",
   },
   {
     name: "Sneasler",
-    note: "41.2% usage — holds #2 after LAIC; Dire Claw and Fake Out pressure every team preview.",
+    note: "42.5% usage — holds #2 in the final M-C rankings; Dire Claw and Fake Out pressure every team preview.",
   },
   {
     name: "Incineroar",
-    note: "40.3% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; holds #3, and anchored Taoka's LAIC-winning team.",
+    note: "39.9% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; holds #3, and anchored Taoka's LAIC-winning team.",
   },
   {
     name: "Kingambit",
-    note: "33.7% usage — climbs to #4 after LAIC; Sucker Punch + Kowtow Cleave win condition.",
+    note: "34.6% usage — holds #4; Sucker Punch + Kowtow Cleave win condition, and it was on Raghav Malaviya's Las Vegas-winning team.",
   },
   {
     name: "Garchomp",
-    note: "32.6% usage — slips to #5 as Kingambit climbs; Mega Garchomp Z headlined back-to-back Regional wins (Frankfurt and Brisbane).",
+    note: "31.0% usage — holds #5; Mega Garchomp Z headlined Frankfurt, Brisbane, and Malaviya's Las Vegas win.",
   },
   {
     name: "Raichu",
-    note: "26.5% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
+    note: "25.8% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
   },
   {
     name: "Charizard",
-    note: "23.9% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
+    note: "24.3% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
   },
   {
     name: "Basculegion",
-    note: "20.7% usage — jumps to #8 after LAIC; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
+    note: "22.4% usage — holds #8 in the final M-C rankings; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
   },
   {
     name: "Eternal Flower Floette",
     speciesName: "Floette",
-    note: "19.5% usage in its Eternal Flower form — a fast Fairy-type special attacker; holds #9.",
+    note: "20.0% usage in its Eternal Flower form — a fast Fairy-type special attacker; holds #9.",
   },
   {
     name: "Gholdengo",
-    note: "19.4% usage — slips to #10; Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
-  },
-  {
-    name: "Archaludon",
-    note: "18.0% usage — Electro Shot setup tank; part of both the Nice-winning rain team and Taoka's LAIC-winning team.",
+    note: "18.5% usage — tied at #10; Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
   },
   {
     name: "Salamence",
-    note: "17.1% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; usage ticked back up after LAIC, though it still holds #12.",
+    note: "18.5% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; climbs into a tie at #10 in the final M-C rankings after winning Stuttgart.",
+  },
+  {
+    name: "Archaludon",
+    note: "17.0% usage — Electro Shot setup tank; slips to #12 in the final M-C rankings; part of both the Nice-winning rain team and Taoka's LAIC-winning team.",
   },
 ];
 
@@ -353,7 +353,7 @@ export const PLAYERS_TO_WATCH: PlayerToWatch[] = [
   {
     name: "Marco Hemantha Kaludura Silva",
     tagline: "#2 all-time earnings · $83,500",
-    bio: "The second-highest earner in VGC history (519 all-time points) — a threat at every International he enters.",
+    bio: "The second-highest earner in VGC history (524 all-time points) — a threat at every International he enters.",
   },
   {
     name: "Brady Smith",
@@ -427,7 +427,6 @@ export function hasPlayerProfile(name: string): boolean {
 export const EVENT_FINDER_URL = "https://championships.pokemon.com/en-us/events";
 
 export const UPCOMING_TOURNAMENTS: UpcomingTournament[] = [
-  { id: "tourn-las-vegas", name: "Las Vegas Regional Championships", dates: "Dec 4–6", kind: "Regional" },
   // ---- 2027 season, announced on the official event finder (checked Oct 2026) ----
   { id: "tourn-atlanta", name: "Atlanta Regional Championships", dates: "Jan 15–17", kind: "Regional" },
   { id: "tourn-sydney", name: "Sydney Regional Championships", dates: "Jan 16–17", kind: "Regional" },
@@ -475,6 +474,61 @@ export interface TournamentResult {
 }
 
 export const TOURNAMENT_RESULTS: TournamentResult[] = [
+  {
+    name: "Las Vegas Regional Championships",
+    dates: "Dec 4–6, 2026",
+    kind: "Regional",
+    winner: "Raghav Malaviya",
+    winningTeam: "Mega Garchomp Z + Mega Delphox",
+    runnerUp: "Ian Holdeman",
+    pickKey: "tourn-las-vegas",
+    team: [
+      {
+        name: "Kingambit",
+        ability: "Defiant",
+        item: "Life Orb",
+        nature: "Adamant",
+        moves: ["Kowtow Cleave", "Iron Head", "Low Kick", "Sucker Punch"],
+      },
+      {
+        name: "Garchomp",
+        form: "Mega Garchomp Z",
+        ability: "Rough Skin",
+        item: "Garchompite Z",
+        nature: "Modest",
+        moves: ["Earth Power", "Power Gem", "Draco Meteor", "Protect"],
+      },
+      {
+        name: "Farigiraf",
+        ability: "Armor Tail",
+        item: "Sitrus Berry",
+        nature: "Sassy",
+        moves: ["Psychic", "Trick Room", "Helping Hand", "Protect"],
+      },
+      {
+        name: "Torkoal",
+        ability: "Drought",
+        item: "Charcoal",
+        nature: "Quiet",
+        moves: ["Eruption", "Weather Ball", "Heat Wave", "Protect"],
+      },
+      {
+        name: "Delphox",
+        form: "Mega Delphox",
+        ability: "Blaze",
+        item: "Delphoxite",
+        nature: "Timid",
+        moves: ["Heat Wave", "Nasty Plot", "Psychic", "Protect"],
+      },
+      {
+        name: "Venusaur",
+        ability: "Chlorophyll",
+        item: "Focus Sash",
+        nature: "Modest",
+        moves: ["Sleep Powder", "Sludge Bomb", "Leaf Storm", "Protect"],
+      },
+    ],
+  },
   {
     name: "Stuttgart Regional Championships",
     dates: "Nov 28–29, 2026",

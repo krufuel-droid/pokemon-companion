@@ -8,7 +8,7 @@
   "note": "Usage data aggregated by Pikalytics from ranked battles. Ability aggregates validated against PokéAPI; impossible entries dropped (see droppedAbilities in scraper log)."
  },
  "dataDate": "2026-05",
- "fetchedAt": "2026-11-30T13:54:52.638Z",
+ "fetchedAt": "2026-12-07T13:54:49.908Z",
  "roster": [
   "Rillaboom",
   "Sneasler",
