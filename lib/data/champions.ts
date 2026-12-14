@@ -111,52 +111,52 @@ export const REGULATION = {
 export const META_PICKS: MetaPick[] = [
   {
     name: "Rillaboom",
-    note: "Still the #1 most-used Pokémon in the final Regulation M-C rankings at 46.0% usage — Grassy Surge, Fake Out, and priority Grassy Glide; it was on Masahiro Taoka's LAIC-winning team too.",
+    note: "Still the #1 most-used Pokémon in the final Regulation M-C rankings at 45.7% usage — Grassy Surge, Fake Out, and priority Grassy Glide; it was on Masahiro Taoka's LAIC-winning team too.",
   },
   {
     name: "Sneasler",
-    note: "42.5% usage — holds #2 in the final M-C rankings; Dire Claw and Fake Out pressure every team preview.",
+    note: "43.1% usage — holds #2 in the final M-C rankings; Dire Claw and Fake Out pressure every team preview.",
   },
   {
     name: "Incineroar",
-    note: "39.9% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; holds #3, and anchored Taoka's LAIC-winning team.",
+    note: "39.1% usage — Fake Out + Intimidate + Parting Shot is still the glue of doubles; holds #3, and anchored Taoka's LAIC-winning team.",
   },
   {
     name: "Kingambit",
-    note: "34.6% usage — holds #4; Sucker Punch + Kowtow Cleave win condition, and it was on Raghav Malaviya's Las Vegas-winning team.",
+    note: "34.7% usage — holds #4; Sucker Punch + Kowtow Cleave win condition, and it was on Raghav Malaviya's Las Vegas-winning team.",
   },
   {
     name: "Garchomp",
-    note: "31.0% usage — holds #5; Mega Garchomp Z headlined Frankfurt, Brisbane, and Malaviya's Las Vegas win.",
+    note: "29.8% usage — holds #5; Mega Garchomp Z headlined Frankfurt, Brisbane, and Malaviya's Las Vegas win.",
   },
   {
     name: "Raichu",
-    note: "25.8% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
+    note: "26.1% usage — Mega Raichu Y defined the early format, and Mega Raichu X won Nice on Louis Fontvieille's rain team.",
   },
   {
     name: "Charizard",
-    note: "24.3% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
+    note: "23.5% usage — Mega Charizard Y's Drought sun remains one of the format's defining archetypes; it won Recife and Louisville back-to-back, and won Puebla too (with Mega Froslass).",
   },
   {
     name: "Basculegion",
-    note: "22.4% usage — holds #8 in the final M-C rankings; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
+    note: "22.9% usage — holds #8 in the final M-C rankings; its female form's Swift Swim rain sweeping won Nice alongside Mega Raichu X.",
   },
   {
     name: "Eternal Flower Floette",
     speciesName: "Floette",
-    note: "20.0% usage in its Eternal Flower form — a fast Fairy-type special attacker; holds #9.",
-  },
-  {
-    name: "Gholdengo",
-    note: "18.5% usage — tied at #10; Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
+    note: "19.5% usage in its Eternal Flower form — a fast Fairy-type special attacker; holds #9.",
   },
   {
     name: "Salamence",
-    note: "18.5% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; climbs into a tie at #10 in the final M-C rankings after winning Stuttgart.",
+    note: "18.6% usage — Mega Salamence's Intimidate + Aerilate-boosted attacks; holds #10 in the final M-C rankings after winning Stuttgart.",
+  },
+  {
+    name: "Gholdengo",
+    note: "17.7% usage — #11; Make It Rain spread damage with Good as Gold status immunity; part of Javier Varela's Gdańsk-winning team.",
   },
   {
     name: "Archaludon",
-    note: "17.0% usage — Electro Shot setup tank; slips to #12 in the final M-C rankings; part of both the Nice-winning rain team and Taoka's LAIC-winning team.",
+    note: "16.5% usage — Electro Shot setup tank; slips to #12 in the final M-C rankings; part of both the Nice-winning rain team and Taoka's LAIC-winning team.",
   },
 ];
 
@@ -328,12 +328,12 @@ export const PLAYERS_TO_WATCH: PlayerToWatch[] = [
   },
   {
     name: "Paul Chua",
-    tagline: "All-time #4 · 647 pts · $65,000 earned",
+    tagline: "All-time #4 · 657 pts · $65,000 earned",
     bio: "One of the most consistent competitors in VGC history — top-4 all-time in both points and career earnings.",
   },
   {
     name: "Joseph Ugarte",
-    tagline: "All-time #3 · 652 pts · Baltimore & Louisville Regional Champion",
+    tagline: "All-time #3 · 673 pts · Baltimore & Louisville Regional Champion",
     bio: "Won the first Regulation M-C official event over 1,081 trainers with sand + Psychic Terrain, then won Louisville back-to-back for his fourth Regional title, and regularly breaks down his own tournament runs on his channel.",
     socials: {
       x: "https://x.com/JoeUX9",
@@ -347,7 +347,7 @@ export const PLAYERS_TO_WATCH: PlayerToWatch[] = [
   },
   {
     name: "Eduardo Cunha",
-    tagline: "All-time #7 · 513 pts · Nice Regional finalist",
+    tagline: "All-time #8 · 513 pts · Nice Regional finalist",
     bio: "Took 2nd at Nice (Oct 2026) with a Perish Song core of Primarina + Mega Gengar alongside Mega Garchomp Z, falling to Louis Fontvieille's rain team in the final.",
   },
   {
