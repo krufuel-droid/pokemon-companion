@@ -6,6 +6,7 @@ import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 import { GlobalSearch } from "@/components/global-search";
 import { PwaRegister } from "@/components/pwa-register";
 import PopStateTracker from "@/components/pop-state-tracker";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="min-h-screen">{children}</main>
           <Footer />
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
