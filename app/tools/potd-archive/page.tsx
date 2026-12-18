@@ -123,7 +123,7 @@ export default function PotdArchivePage() {
             return (
               <Link
                 key={`${view.y}-${view.m}-${cell.day}`}
-                href={`/pokedex/${mon.slug}`}
+                href={`/pokedex/${mon.id}`}
                 aria-label={`${monthLabel} ${cell.day}: ${mon.name}`}
                 title={mon.name}
                 className={`flex flex-col items-center rounded-xl p-1 transition hover:bg-emerald-50 sm:p-2 dark:hover:bg-emerald-950 ${

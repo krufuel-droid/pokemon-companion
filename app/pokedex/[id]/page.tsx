@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { getSpeciesById } from "@/lib/pokedex";
+import { getAllSpecies, getSpeciesById } from "@/lib/pokedex";
 import { getFormsForSpecies } from "@/lib/data/forms";
 import { MOVES } from "@/lib/data/moves";
 import { DexEntries } from "./dex-entries";
@@ -30,6 +30,12 @@ function parseId(raw: string): number | null {
   return id;
 }
 
+/** Name-slug lookup (e.g. "aggron") — old POTD links used slugs. */
+function getSpeciesBySlug(raw: string) {
+  const slug = raw.trim().toLowerCase();
+  return getAllSpecies().find((sp) => sp.slug === slug);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -37,7 +43,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id: raw } = await params;
   const id = parseId(raw);
-  const species = id === null ? undefined : getSpeciesById(id);
+  const species =
+    id === null ? getSpeciesBySlug(raw) : getSpeciesById(id);
   return {
     title: species
       ? `#${species.id} ${species.name} — Pokédex`
@@ -63,6 +70,11 @@ export default async function SpeciesPage({
 }) {
   const { id: raw } = await params;
   const id = parseId(raw);
+  if (id === null) {
+    // Slug links (e.g. old Pokémon of the Day links) go to the numeric page.
+    const bySlug = getSpeciesBySlug(raw);
+    if (bySlug) redirect(`/pokedex/${bySlug.id}`);
+  }
   const species = id === null ? undefined : getSpeciesById(id);
   if (!species) notFound();
 

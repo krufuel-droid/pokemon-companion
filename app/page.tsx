@@ -47,7 +47,7 @@ function PokemonOfTheDay() {
           </div>
           <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
             <Link
-              href={`/pokedex/${mon.slug}`}
+              href={`/pokedex/${mon.id}`}
               className="inline-block rounded-full bg-emerald-500 px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600"
             >
               Meet {mon.name} →

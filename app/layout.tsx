@@ -7,12 +7,35 @@ import { GlobalSearch } from "@/components/global-search";
 import { PwaRegister } from "@/components/pwa-register";
 import PopStateTracker from "@/components/pop-state-tracker";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Poké Companion",
   description:
-    "Your unofficial Pokémon hub — Pokédex, battle tools, and a trainer community.",
+    "Your unofficial Pokémon hub: a full Pokédex for all 1,025 Pokémon, move and ability databases, team building and battle tools, Nuzlocke and shiny hunt trackers, guides, and a trainer community.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Poké Companion",
+    title: "Poké Companion",
+    description:
+      "Pokédex, battle tools, trackers, guides, and a trainer community for Pokémon fans.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "Poké Companion",
+    description:
+      "Pokédex, battle tools, trackers, guides, and a trainer community for Pokémon fans.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
