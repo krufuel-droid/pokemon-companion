@@ -157,6 +157,25 @@ function asTeraType(raw: unknown, label: string): string | undefined {
   return hit;
 }
 
+function asLevel(raw: unknown, label: string): number | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1 || n > 100) {
+    throw new Error(`${label}.level must be an integer from 1 to 100.`);
+  }
+  return n;
+}
+
+function asCurrentHp(raw: unknown, label: string): number | null | undefined {
+  if (raw === undefined) return undefined;
+  if (raw === null) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 1 || n > 9999) {
+    throw new Error(`${label}.currentHp must be a number from 1 to 9999, or null.`);
+  }
+  return n;
+}
+
 function asCombatant(
   raw: Record<string, unknown> | undefined,
   label: string,
@@ -164,7 +183,7 @@ function asCombatant(
   if (!raw?.species) throw new Error(`${label}.species is required.`);
   return {
     species: raw.species as string | number,
-    level: raw.level as number | undefined,
+    level: asLevel(raw.level, label),
     nature: raw.nature as string | undefined,
     ability: raw.ability as string | undefined,
     item: raw.item as string | undefined,
@@ -175,20 +194,39 @@ function asCombatant(
     teraType: asTeraType(raw.teraType, label),
     pinchActive: raw.pinchActive as boolean | undefined,
     notFullyEvolved: raw.notFullyEvolved as boolean | undefined,
-    currentHp: raw.currentHp as number | null | undefined,
+    currentHp: asCurrentHp(raw.currentHp, label),
   };
 }
 
 function asField(raw: Record<string, unknown> | undefined) {
   const field = (raw ?? {}) as Record<string, unknown>;
+  let stab = field.stab as "auto" | "on" | "off" | undefined;
+  if (
+    stab !== undefined &&
+    stab !== "auto" &&
+    stab !== "on" &&
+    stab !== "off"
+  ) {
+    throw new Error('field.stab must be "auto", "on", or "off".');
+  }
+  let effectiveness = field.effectiveness as "auto" | number | undefined;
+  if (effectiveness !== undefined && effectiveness !== "auto") {
+    const n = Number(effectiveness);
+    if (!Number.isFinite(n) || n < 0 || n > 4) {
+      throw new Error(
+        'field.effectiveness must be "auto" or a number from 0 to 4.',
+      );
+    }
+    effectiveness = n;
+  }
   return {
     weather: field.weather as string | undefined,
     terrain: field.terrain as string | undefined,
     reflect: field.reflect as boolean | undefined,
     lightScreen: field.lightScreen as boolean | undefined,
     crit: field.crit as boolean | undefined,
-    stab: field.stab as "auto" | "on" | "off" | undefined,
-    effectiveness: field.effectiveness as "auto" | number | undefined,
+    stab,
+    effectiveness,
   };
 }
 
@@ -200,13 +238,26 @@ function asMove(raw: Record<string, unknown> | undefined): {
   if (!raw) throw new Error("move is required.");
   if (typeof raw.power === "undefined")
     throw new Error("move.power is required.");
+  if (typeof raw.power === "boolean") {
+    throw new Error("move.power must be a number from 0 to 250.");
+  }
+  const power = Number(raw.power);
+  if (!Number.isFinite(power) || power < 0 || power > 250) {
+    throw new Error("move.power must be a number from 0 to 250.");
+  }
   if (!raw.type) throw new Error("move.type is required.");
+  const type = TYPES.find(
+    (t) => t.toLowerCase() === String(raw.type).trim().toLowerCase(),
+  );
+  if (!type) {
+    throw new Error(`move.type must be one of: ${TYPES.join(", ")}.`);
+  }
   if (raw.category !== "physical" && raw.category !== "special") {
     throw new Error("move.category must be 'physical' or 'special'.");
   }
   return {
-    power: Number(raw.power),
-    type: String(raw.type),
+    power,
+    type,
     category: raw.category,
   };
 }

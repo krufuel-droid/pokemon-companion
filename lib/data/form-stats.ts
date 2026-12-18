@@ -5,6 +5,8 @@
  * Sourced from PokéAPI on 2026-10-01 (per-form /pokemon/ endpoints).
  * Gigantamax forms share their base species’ stats, so they are not listed.
  * Regional forms are intentionally not listed (not modeled).
+ * Calyrex's two Rider forms are listed too (added 2026-12-17) so the
+ * damage calculator can resolve "Calyrex-Shadow" / "Calyrex-Ice".
  */
 
 export const FORM_STATS: Record<string, [number, number, number, number, number, number]> = {
@@ -55,4 +57,6 @@ export const FORM_STATS: Record<string, [number, number, number, number, number,
   "Mega Swampert": [100, 150, 110, 95, 110, 70],
   "Mega Tyranitar": [100, 164, 150, 95, 120, 71],
   "Mega Venusaur": [80, 100, 123, 122, 120, 80],
+  "Calyrex Shadow Rider": [100, 85, 80, 165, 100, 150],
+  "Calyrex Ice Rider": [100, 165, 130, 85, 130, 50],
 };

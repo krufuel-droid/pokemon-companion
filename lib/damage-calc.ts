@@ -269,6 +269,29 @@ for (let id = 1; id <= 1025; id++) {
   }
 }
 
+/**
+ * Calyrex Rider forms — not in the curated Pokédex form lists, but the
+ * calculator resolves them (stats in FORM_STATS, types below). Keys are
+ * the spellings people and other tools actually use, lowercased.
+ */
+const RIDER_FORM_TO_NAME = new Map<string, string>([
+  ["calyrex-shadow", "Calyrex Shadow Rider"],
+  ["calyrex shadow", "Calyrex Shadow Rider"],
+  ["calyrex-shadow-rider", "Calyrex Shadow Rider"],
+  ["calyrex shadow rider", "Calyrex Shadow Rider"],
+  ["shadow rider calyrex", "Calyrex Shadow Rider"],
+  ["calyrex-ice", "Calyrex Ice Rider"],
+  ["calyrex ice", "Calyrex Ice Rider"],
+  ["calyrex-ice-rider", "Calyrex Ice Rider"],
+  ["calyrex ice rider", "Calyrex Ice Rider"],
+  ["ice rider calyrex", "Calyrex Ice Rider"],
+]);
+
+const RIDER_FORM_TYPES: Record<string, string[]> = {
+  "Calyrex Shadow Rider": ["Psychic", "Ghost"],
+  "Calyrex Ice Rider": ["Psychic", "Ice"],
+};
+
 export interface ResolvedCombatant {
   /** Base species (e.g. Lucario for "Mega Lucario"). */
   species: SpeciesIndex;
@@ -301,6 +324,12 @@ export function resolveCombatant(
         );
         return { species, formName: form?.formName ?? String(ref).trim() };
       }
+      const riderName = RIDER_FORM_TO_NAME.get(q);
+      if (riderName) {
+        const species = getSpeciesById(898); // Calyrex
+        if (!species) throw new Error(`Unknown species: ${ref}`);
+        return { species, formName: riderName };
+      }
     }
   }
   const species = resolveSpecies(ref);
@@ -318,6 +347,8 @@ const capType = (t: string) =>
 export function combatantTypes(combatant: ResolvedCombatant | null): string[] {
   if (!combatant) return [];
   if (combatant.formName) {
+    const riderTypes = RIDER_FORM_TYPES[combatant.formName];
+    if (riderTypes) return riderTypes;
     const form = getFormsForSpecies(combatant.species.id).find(
       (f) => f.formName === combatant.formName,
     );
