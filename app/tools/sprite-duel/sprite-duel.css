@@ -167,6 +167,18 @@
 #sprite-duel-root .detail.show{display:block}
 #sprite-duel-root .detail .row{display:flex;gap:12px}
 #sprite-duel-root .detail img.scan{width:118px;border-radius:8px;border:2px solid #221a30;flex:none;align-self:flex-start;background:#ddd}
+#sprite-duel-root .detail .scanwrap{position:relative;flex:none;align-self:flex-start;width:118px}
+#sprite-duel-root .detail .scanwrap img.scan{width:100%;display:block}
+#sprite-duel-root .detail .scanwrap.placeable{cursor:pointer}
+#sprite-duel-root .detail .scanwrap.placeable:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+#sprite-duel-root .detail .setas-hint{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:"Press Start 2P",monospace;font-size:7.5px;line-height:1.5;color:#fff;background:rgba(20,14,32,.68);padding:3px 2px;pointer-events:none}
+#sprite-duel-root .detail .setas{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:rgba(20,14,32,.8);border-radius:8px;padding:8px 6px}
+#sprite-duel-root .detail .setas[hidden]{display:none}
+#sprite-duel-root .detail .setas-label{font-family:"Press Start 2P",monospace;font-size:11px;color:#ffeeb0;letter-spacing:1px}
+#sprite-duel-root .detail .setas-opt{border:3px solid #221a30;border-radius:10px;font-weight:900;font-size:14.5px;padding:9px 10px;min-height:46px;min-width:88px;cursor:pointer;background:#fff3cf;color:#2e2438;box-shadow:0 3px 0 #221a30}
+#sprite-duel-root .detail .setas-opt[data-place="active"]{background:var(--red);color:#fff}
+#sprite-duel-root .detail .setas-opt[data-place="bench"]{background:var(--blue);color:#fff}
+#sprite-duel-root .detail .setas-opt:active{transform:translateY(2px);box-shadow:0 1px 0 #221a30}
 #sprite-duel-root .detail h3{margin:0 0 2px;font-size:19px;overflow-wrap:anywhere}
 #sprite-duel-root .detail .sub{font-size:12px;font-weight:800;opacity:.8;line-height:1.5;overflow-wrap:anywhere}
 #sprite-duel-root .detail .flav{font-style:italic;font-size:13.5px;margin-top:7px;line-height:1.45;overflow-wrap:anywhere}
@@ -181,7 +193,7 @@
 #sprite-duel-root .big-btn.listen{display:inline-flex;gap:8px;align-items:center}
 #sprite-duel-root .big-btn.listen svg{width:19px;height:19px}
 #sprite-duel-root .big-btn:disabled{opacity:.5}
-@media (max-width:430px){#sprite-duel-root .detail img.scan{width:92px}}
+@media (max-width:430px){#sprite-duel-root .detail img.scan{width:92px}#sprite-duel-root .detail .scanwrap{width:92px}#sprite-duel-root .detail .setas-opt{min-width:76px;font-size:13px;padding:8px 6px}}
 #sprite-duel-root .banner{display:none;margin-top:12px;border:4px solid #221a30;border-radius:14px;padding:14px;text-align:center;background:var(--yellow);color:#221a30}
 #sprite-duel-root .banner.show{display:block}
 #sprite-duel-root .banner .t{font-family:"Press Start 2P",monospace;font-size:15px;line-height:1.7}

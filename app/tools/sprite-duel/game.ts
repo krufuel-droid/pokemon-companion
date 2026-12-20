@@ -168,7 +168,7 @@ function newGame(){
   document.getElementById("detail").className="detail";
   logReset();
   addLog("New game! You're playing "+res.label+". The Rival's auto-built deck runs "+pairs[1].join(" + ")+".");
-  addLog("You each drew 7. Pick your Active Pokémon from a Basic in your hand, bench any other Basics, then hit Begin Duel. 6 Prize cards each!");
+  addLog("You each drew 7. Tap a Basic in your hand, then tap its picture to set it as your Active or put it on your Bench, then hit Begin Duel. 6 Prize cards each!");
   setTurn("SETUP — CHOOSE YOUR ACTIVE POKÉMON");
   renderAll();
 }
@@ -373,7 +373,7 @@ function renderHand(){
   var el=document.getElementById("hand");
   var hint=document.getElementById("handHint");
   if(S.mode){hint.textContent=S.mode.hint;}
-  else if(S.phase==="setup")hint.textContent="Tap a Basic Pokémon: set it Active or bench it. Then Begin Duel!";
+  else if(S.phase==="setup")hint.textContent="Tap a Basic Pokémon, then tap its picture in the card view to set it Active or bench it. Then Begin Duel!";
   else if(S.phase==="promote")hint.textContent="Your Active was knocked out! Tap a Benched Pokémon to promote it.";
   else if(S.phase==="player")hint.textContent="Your turn: play cards, attach 1 Energy, then attack or end your turn.";
   else hint.textContent="Rival's turn…";
@@ -464,7 +464,7 @@ function selectHandCard(i){
   renderHand();showHandDetail(S.p.hand[i],i);
   if(readOnTap)speakCard(S.p.hand[i]);
 }
-function detailShell(c,btnsHTML,extraHTML){
+function detailShell(c,btnsHTML,extraHTML,place){
   var d=document.getElementById("detail");
   var head,sub;
   if(isPokemon(c)){
@@ -485,23 +485,47 @@ function detailShell(c,btnsHTML,extraHTML){
     if(c.txt)body+='<div class="atkd">'+esc(c.txt)+"</div>";
     body+='<div class="effbox">In this game: '+esc(c.eff.label)+"</div>";
   }
-  d.innerHTML='<div class="row"><img class="scan" alt="Real Pokémon TCG card scan of '+esc(c.n)+'" src="'+esc(c.img)+'" loading="lazy" onerror="this.style.display=\'none\'">'
+  var imgHTML='<img class="scan" alt="Real Pokémon TCG card scan of '+esc(c.n)+'" src="'+esc(c.img)+'" loading="lazy" onerror="this.style.display=\'none\'">';
+  var scanHTML=imgHTML;
+  if(place&&(place.canActive||place.canBench)){
+    var opts="";
+    if(place.canActive)opts+='<button type="button" class="setas-opt" data-place="active">ACTIVE</button>';
+    if(place.canBench)opts+='<button type="button" class="setas-opt" data-place="bench">BENCH</button>';
+    scanHTML='<div class="scanwrap placeable" id="dScanWrap" tabindex="0" aria-label="Tap the picture of '+esc(c.n)+' to place it">'
+      +imgHTML
+      +'<div class="setas-hint">TAP PICTURE TO PLACE</div>'
+      +'<div class="setas" id="dSetAs" role="group" aria-label="Set '+esc(c.n)+' as" hidden><span class="setas-label">SET AS:</span>'+opts+"</div>"
+      +"</div>";
+  }
+  d.innerHTML='<div class="row">'+scanHTML
     +"<div><h3>"+head+'</h3><div class="sub">'+sub+'</div><div class="atkd">'+body+"</div>"
     +(extraHTML||"")
     +'<div class="btns">'+btnsHTML+'<button class="big-btn listen" id="dListen">'+speakerSVG()+" Read this card aloud</button></div>"
     +"</div></div>";
   d.className="detail show";
   document.getElementById("dListen").addEventListener("click",function(){speakCard(c);});
+  if(place&&(place.canActive||place.canBench)){
+    var wrap=d.querySelector("#dScanWrap"),ov=d.querySelector("#dSetAs");
+    var toggleSetAs=function(){if(ov)ov.hidden=!ov.hidden;};
+    wrap.addEventListener("click",function(e){
+      var t=e.target,b=null;
+      while(t&&t!==wrap){if(t.getAttribute&&t.getAttribute("data-place")){b=t;break;}t=t.parentNode;}
+      if(b){e.stopPropagation();if(place.onPlace)place.onPlace(b.getAttribute("data-place"));return;}
+      toggleSetAs();
+    });
+    wrap.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleSetAs();}});
+  }
   return d;
 }
 function showHandDetail(c,i){
   var btns="",phase=S.phase;
-  if(phase==="setup"&&isBasic(c)){
-    if(!S.p.active)btns+='<button class="big-btn play" data-act="setActive">★ Set as Active</button>';
-    if(S.p.bench.length<5)btns+='<button class="big-btn blue" data-act="toBench">Play to Bench</button>';
+  var place=null;
+  if(isBasic(c)){
+    if(phase==="setup")place={canActive:!S.p.active,canBench:S.p.bench.length<5};
+    else if(phase==="player"&&!S.busy)place={canActive:false,canBench:S.p.bench.length<5};
+    if(place&&!place.canActive&&!place.canBench)place=null;
   }
   if(phase==="player"&&!S.busy){
-    if(isBasic(c)&&S.p.bench.length<5)btns+='<button class="big-btn blue" data-act="toBench">Play to Bench</button>';
     if(isPokemon(c)&&c.ef){
       var targets=evolveTargets(S.p,c);
       targets.forEach(function(t){
@@ -512,13 +536,13 @@ function showHandDetail(c,i){
     if(!isPokemon(c))btns+=supportButtons(c,i);
   }
   if(phase==="setup"&&!isBasic(c)&&isPokemon(c))btns+='<span style="font-weight:800;align-self:center">Only Basic Pokémon can be played during setup — this one evolves later.</span>';
-  var d=detailShell(c,btns);
+  var d=detailShell(c,btns,"",place?{canActive:place.canActive,canBench:place.canBench,onPlace:function(where){
+    if(where==="active")setupSetActive(i);else playToBench(i);
+  }}:null);
   d.querySelectorAll("[data-act]").forEach(function(b){
     b.addEventListener("click",function(){
       var act=b.getAttribute("data-act");
-      if(act==="setActive")setupSetActive(i);
-      else if(act==="toBench")playToBench(i);
-      else if(act==="evolve"){var p=b.getAttribute("data-tgt").split(":");doEvolve(S.p,i,p[0],+p[1]);}
+      if(act==="evolve"){var p=b.getAttribute("data-tgt").split(":");doEvolve(S.p,i,p[0],+p[1]);}
       else if(act==="playSupport")playSupport(i);
       else if(act==="attachStart")startAttach(i);
     });
