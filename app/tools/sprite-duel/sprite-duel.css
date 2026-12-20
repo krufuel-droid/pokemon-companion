@@ -330,3 +330,11 @@
 #sprite-duel-root .epips small{line-height:1.45}
 #sprite-duel-root .detail .effbox{overflow-wrap:anywhere}
 #sprite-duel-root .hand-head p{overflow-wrap:anywhere}
+/* ---------- tabs (Duel / Build a Deck / Top Decks) ---------- */
+#sprite-duel-root .tabbar{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#sprite-duel-root .tabbtn{flex:1 1 0;min-width:100px;border:3px solid #221a30;border-radius:12px;background:#fff3cf;color:#2e2438;
+  font-weight:900;font-size:14px;padding:11px 8px;cursor:pointer;box-shadow:0 3px 0 #221a30;min-height:46px}
+#sprite-duel-root .tabbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #221a30}
+#sprite-duel-root .tabbtn.active{background:var(--yellow);box-shadow:0 3px 0 #221a30,inset 0 2px 0 rgba(255,255,255,.6)}
+#sprite-duel-root .tabpanel[hidden]{display:none}
+#sprite-duel-root .tabpanel .decksec{margin-top:0}

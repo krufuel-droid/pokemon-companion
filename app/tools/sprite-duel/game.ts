@@ -173,6 +173,7 @@ function newGame(){
   if(res.error){
     addLog(res.error);
     var bm=document.getElementById("builderMsg");if(bm)bm.textContent=res.error;
+    showTab("build");
     var bs=document.getElementById("deckBuilder");if(bs)bs.scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
@@ -472,7 +473,7 @@ function renderAttacks(){
   if(S.mode){
     var cb=document.createElement("button");
     cb.className="util-btn";cb.textContent="✕ Cancel";
-    cb.addEventListener("click",function(){S.mode=null;hideDetail();renderAll();addLog("Cancelled.");});
+    cb.addEventListener("click",function(){var pt=S.mode&&S.mode.prevTurn;S.mode=null;hideDetail();renderAll();if(pt)setTurn(pt);addLog("Cancelled.");});
     u.appendChild(cb);
   }
 }
@@ -482,9 +483,20 @@ function hideDetail(){document.getElementById("detail").className="detail";}
 function selectHandCard(i){
   if(S.phase==="cpu"||S.busy||S.over)return;
   if(S.mode)return; /* must finish or cancel targeting */
+  var c=S.p.hand[i];
+  /* Tapping an Energy card on your turn goes straight to attaching:
+     tap the Energy, then tap the Pokémon it goes on (Active or Bench).
+     The old route hid the attach action behind a button in the card
+     detail, and that detour is where Amanda got stuck — she tapped the
+     Energy, then her Pokémon, and nothing ever attached. If the Energy
+     can't be attached right now (already used this turn, or no Pokémon
+     in play) the tap falls through to the detail, which says why. */
+  if(S.phase==="player"&&c&&catOf(c)==="Energy"&&S.flags&&!S.flags.energy&&(S.p.active||S.p.bench.length)){
+    S.sel=i;startAttach(i);return;
+  }
   S.sel=i;S.selBench=null;
-  renderHand();showHandDetail(S.p.hand[i],i);
-  if(readOnTap)speakCard(S.p.hand[i]);
+  renderHand();showHandDetail(c,i);
+  if(readOnTap)speakCard(c);
 }
 function detailShell(c,btnsHTML,extraHTML,place){
   var d=document.getElementById("detail");
@@ -657,17 +669,20 @@ function doEvolve(side,handIdx,where,idx){
 function startAttach(i){
   var inPlay=(S.p.active?1:0)+S.p.bench.length;
   if(inPlay===1&&S.p.active){attachEnergyTo(i,"active",0);return;}
-  S.mode={kind:"attach",handIdx:i,targetSide:"p",hint:"Tap one of YOUR Pokémon in play (Active or Bench) to attach the Energy to it."};
+  S.mode={kind:"attach",handIdx:i,targetSide:"p",prevTurn:document.getElementById("turnLine").textContent,hint:"⚡ Tap one of YOUR Pokémon in play (Active or Bench) to attach the Energy to it."};
   hideDetail();renderAll();
-  addLog("Choose which of your Pokémon gets the Energy.");
+  setTurn("⚡ TAP ONE OF YOUR POKÉMON — ACTIVE OR BENCH — TO ATTACH THE ENERGY");
+  var scr=document.getElementById("screen");if(scr&&scr.scrollIntoView)scr.scrollIntoView({behavior:"smooth",block:"start"});
+  addLog("Choose which of your Pokémon gets the Energy — tap its card on the mat.");
 }
 function attachEnergyTo(handIdx,where,idx){
+  var pt=S.mode&&S.mode.prevTurn;
   var ec=S.p.hand.splice(handIdx,1)[0];
   var f=where==="active"?S.p.active:S.p.bench[idx];
   var provides=energyProvides(ec);
   provides.forEach(function(t){f.energies.push(t);});
   S.flags.energy=true;S.mode=null;S.sel=-1;hideDetail();
-  renderAll();blip(740,.1,"square",.035,990);
+  renderAll();if(pt)setTurn(pt);blip(740,.1,"square",.035,990);
   addLog("Attached "+ec.n+" to "+f.card.n+" ("+provides.join(" + ")+" Energy). That's your 1 Energy attachment for this turn.");
 }
 function startRetreat(){
@@ -1280,7 +1295,7 @@ function renderSaved(){
     var v=validateDeckIds(d.cards);
     h+='<div class="saved-row"><div class="sn">'+esc(d.name)+'</div><div class="sm">'+v.total+" cards • "+typeBreakdown(d.cards)+" • "+(v.playable?"✓ Legal &amp; playable":"Not playable yet: "+esc(v.errors[0]||""))+'</div>'
       +'<div class="btns"><button class="small-btn blue" data-load="'+d.id+'">Open in builder</button>'
-      +'<button class="small-btn play" data-play="'+d.id+'"'+(v.playable?"":" disabled")+">▶ Play this deck</button>"
+        +'<button class="small-btn play" data-play="'+d.id+'"'+(v.playable?"":" disabled")+">▶ Play with this deck</button>"
       +'<button class="small-btn" data-del="'+d.id+'">Delete</button></div></div>';
   });
   el.innerHTML=h;
@@ -1290,7 +1305,7 @@ function renderSaved(){
     saveDraft();renderBuilder();builderMsg("Opened \""+d.name+"\" in the builder — swap any cards you like, then Save deck to keep your changes.");
   });});
   el.querySelectorAll("[data-play]").forEach(function(b){b.addEventListener("click",function(){
-    deckSelection={kind:"saved",id:b.getAttribute("data-play")};renderDeckChoice();newGame();
+    deckSelection={kind:"saved",id:b.getAttribute("data-play")};renderDeckChoice();showTab("duel");newGame();
     document.getElementById("screen").scrollIntoView({behavior:"smooth",block:"start"});
   });});
   el.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){
@@ -1347,7 +1362,7 @@ function renderTopDecks(){
   el.innerHTML=h;
   el.querySelectorAll("[data-topplay]").forEach(function(b){b.addEventListener("click",function(){
     var td=TOP_DECKS[+b.getAttribute("data-topplay")];
-    deckSelection={kind:"top",name:td.name};renderDeckChoice();newGame();
+    deckSelection={kind:"top",name:td.name};renderDeckChoice();showTab("duel");newGame();
     document.getElementById("screen").scrollIntoView({behavior:"smooth",block:"start"});
   });});
   el.querySelectorAll("[data-topcopy]").forEach(function(b){b.addEventListener("click",function(){
@@ -1359,9 +1374,23 @@ function renderTopDecks(){
     builderDeck=entry.cards.slice();builderName=entry.name;document.getElementById("deckName").value=entry.name;
     saveDraft();renderBuilder();renderSaved();renderDeckChoice();
     builderMsg("Saved a copy of \""+td.name+"\" as \""+name+"\" and opened it here in the builder — swap any cards you don't like, then tap Save deck to keep your version.");
+    showTab("build");
     document.getElementById("deckBuilder").scrollIntoView({behavior:"smooth",block:"start"});
   });});
 }
+/* ---------- tabs (Duel / Build a Deck / Top Decks) ---------- */
+function showTab(name){
+  ["duel","build","top"].forEach(function(t){
+    var p=document.getElementById("tab-"+t);if(p)p.hidden=(t!==name);
+  });
+  document.querySelectorAll(".tabbtn").forEach(function(b){
+    var on=b.getAttribute("data-tab")===name;
+    b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false");
+  });
+}
+document.querySelectorAll(".tabbtn").forEach(function(b){
+  b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"));});
+});
 /* ---------- builder wiring & init ---------- */
 document.getElementById("deckName").addEventListener("input",function(){builderName=this.value;saveDraft();});
 document.getElementById("builderSearch").addEventListener("input",renderBuilderGrid);
@@ -1374,7 +1403,7 @@ document.getElementById("playDeckBtn").addEventListener("click",function(){
   var v=validateDeckIds(builderDeck);
   if(!v.playable){builderMsg("This deck isn't playable yet: "+v.errors.join(" "));return;}
   deckSelection={kind:"custom",ids:builderDeck.slice(),label:(document.getElementById("deckName").value||"").trim()||"My Deck"};
-  renderDeckChoice();newGame();
+  renderDeckChoice();showTab("duel");newGame();
   document.getElementById("screen").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("deckChoice").addEventListener("change",function(){
