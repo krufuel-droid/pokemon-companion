@@ -208,6 +208,16 @@ function canPay(cost,energies){
     if(!take(function(){return true;}))return false;}
   return true;
 }
+function energyShortfall(cost,energies){
+  /* how many more Energy cards must be attached before this cost can be paid */
+  var pool=energies.slice(),missing=0,i,t;
+  function take(pred){for(var i=0;i<pool.length;i++)if(pred(pool[i])){pool.splice(i,1);return true;}return false;}
+  for(i=0;i<cost.length;i++){t=cost[i];if(t==="Colorless")continue;
+    if(!take(function(x){return x===t;})&&!take(function(x){return x==="Any";}))missing++;}
+  for(i=0;i<cost.length;i++){if(cost[i]!=="Colorless")continue;
+    if(!take(function(){return true;}))missing++;}
+  return missing;
+}
 function energyCostOf(a){return a.c.length;}
 function stadiumBoostFor(sideKey){
   if(S.stadium&&S.stadium.owner===sideKey&&S.stadium.card.eff.sub==="boost")return S.stadium.card.eff.amount||10;
@@ -221,10 +231,15 @@ function prizesHTML(side){
 }
 function countsHTML(side){return '<span class="pile deck" title="Deck: '+side.deck.length+' cards left"><span class="pile-n">'+side.deck.length+'</span></span>'+'<span class="pile discard" title="Discard pile: '+side.discard.length+' cards"><span class="pile-n">'+side.discard.length+'</span></span>'+'<span class="chip">Hand '+side.hand.length+'</span>';}
 function epipsHTML(f){
-  if(!f.energies.length)return '<div class="epips"><small>No Energy attached</small></div>';
   var h='<div class="epips">';
   f.energies.forEach(function(t){h+='<span class="epip" title="'+esc(t)+' Energy" style="background:'+(TYPE_COLORS[t]||"#ddd")+'"></span>';});
-  return h+"<small>×"+f.energies.length+" Energy</small></div>";
+  if(!f.energies.length)h+="<small>No Energy attached</small>";
+  h+="<small>⚡ "+f.energies.length+" attached</small>";
+  var best=-1,i,s;
+  for(i=0;i<f.card.a.length;i++){s=energyShortfall(f.card.a[i].c,f.energies);if(s===0){best=0;break;}if(best<0||s<best)best=s;}
+  if(f.card.a.length&&best>0)h+="<small>• attach "+best+" more ⚡ to attack</small>";
+  else if(f.card.a.length)h+="<small>• ready to attack ✓</small>";
+  return h+"</div>";
 }
 function orbBackground(t){
   if(t==="Any")return "radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 16%,rgba(255,255,255,.2) 34%,transparent 52%),linear-gradient(135deg,#f08030,#f8d030,#78c850,#6890f0,#f85888)";
@@ -253,8 +268,10 @@ function fieldHTML(f,sideKey){
   var hpColor=pct>50?"var(--hp-green)":(pct>22?"var(--hp-mid)":"var(--hp-low)");
   var atks="";
   for(var i=0;i<c.a.length;i++){
-    var locked=sideKey==="player"&&!canPay(c.a[i].c,f.energies);
-    atks+='<div class="atkline'+(locked?" locked":"")+'"><span>'+costDots(c.a[i].c)+" "+esc(c.a[i].n)+(locked?" 🔒":"")+'</span><span class="dmg">'+esc(c.a[i].dl)+"</span></div>";
+    var payable=canPay(c.a[i].c,f.energies);
+    var locked=sideKey==="player"&&!payable;
+    var need=payable?"":' <span class="need">needs '+energyShortfall(c.a[i].c,f.energies)+" more ⚡</span>";
+    atks+='<div class="atkline'+(locked?" locked":"")+'"><span class="atkmain">'+costDots(c.a[i].c)+" "+esc(c.a[i].n)+(locked?" 🔒":"")+need+'</span><span class="dmg">'+esc(c.a[i].dl)+"</span></div>";
   }
   var extras="";
   if(f.boost)extras+=' <span title="PlusPower-style boost">⚔+'+f.boost+"</span>";
@@ -280,7 +297,7 @@ function benchHTML(side,sideKey){
       +'<span class="spr"><img alt="" data-bspr="'+c.d+'">'+floatOrbsHTML(f,true)+"</span>"
       +'<span class="bn">'+esc(c.n)+'</span>'
       +'<span class="bhp"><i style="width:'+pct+"%;background:"+(pct>50?"var(--hp-green)":(pct>22?"var(--hp-mid)":"var(--hp-low)"))+'"></i></span>'
-      +'<span class="be">'+left+"/"+c.hp+" HP • ⚡×"+f.energies.length+"</span></button>";
+      +'<span class="be" title="'+f.energies.length+' Energy attached'+(c.a.length?", cheapest attack needs "+Math.min.apply(null,c.a.map(function(a){return a.c.length;}))+" Energy":"")+'">'+left+"/"+c.hp+" HP • ⚡"+f.energies.length+(c.a.length?"/"+Math.min.apply(null,c.a.map(function(a){return a.c.length;})):"")+"</span></button>";
   });
   return h;
 }
@@ -335,7 +352,7 @@ function handCardHTML(c,i){
   var inner="";
   if(isPokemon(c)){
     var atks="";
-    for(var j=0;j<c.a.length;j++)atks+='<span class="at"><span>'+esc(c.a[j].n)+'</span><span>'+esc(c.a[j].dl)+" dmg</span></span>";
+    for(var j=0;j<c.a.length;j++)atks+='<span class="at"><span class="atnm">'+costDots(c.a[j].c)+" "+esc(c.a[j].n)+'</span><span class="atdmg">'+esc(c.a[j].dl)+" dmg</span></span>";
     inner='<span class="spr"><img alt="" data-spr="'+c.d+'"></span>'
       +'<span class="nm"><b>'+esc(c.n)+'</b><span>'+c.hp+" HP</span></span>"
       +'<span class="tp">'+esc(c.t.join("/"))+" • "+esc(c.s)+(c.ef?" • evolves from "+esc(c.ef):"")+"</span>"
@@ -414,8 +431,8 @@ function renderAttacks(){
       var ok=canPay(a.c,S.p.active.energies)&&S.turn>1;
       var btn=document.createElement("button");
       btn.className="atk-btn";btn.disabled=S.busy||!ok;
-      btn.innerHTML="<span class='big'>"+esc(a.dl)+"</span><b>"+esc(a.n)+"</b><small>"
-        +(S.turn<=1?"No attacking on the first turn":(ok?a.d+" damage • ends your turn":"Needs "+a.c.join(", ")+" Energy attached"))+"</small>";
+      btn.innerHTML="<span class='big'>"+esc(a.dl)+"</span><b>"+esc(a.n)+"</b><small>"+costDots(a.c)+" "
+        +(S.turn<=1?"No attacking on the first turn":(ok?a.d+" damage • ends your turn":"Costs "+a.c.join(", ")+" • you have "+S.p.active.energies.length+" ⚡ attached, needs "+energyShortfall(a.c,S.p.active.energies)+" more"))+"</small>";
       btn.addEventListener("click",function(){playerAttack(i);});
       el.appendChild(btn);
     });
@@ -646,8 +663,14 @@ function onActiveTap(){
 }
 function showInPlayDetail(f,who){
   var c=f.card,left=hpLeft(f);
-  var extra='<div class="effbox">'+esc(c.n)+" in play: "+left+"/"+c.hp+" HP • "+f.dmg+' damage on it • Energy attached: '+(f.energies.length?f.energies.join(", "):"none")
+  var extra='<div class="effbox">'+esc(c.n)+" in play: "+left+"/"+c.hp+" HP • "+f.dmg+' damage on it • Energy attached: '+(f.energies.length?f.energies.join(", "):"none")+" ("+f.energies.length+" ⚡)"
     +(f.boost?" • Next attack +"+f.boost:"")+(f.shield?" • Shielded −"+f.shield:"")+"</div>";
+  if(c.a.length){
+    extra+='<div class="effbox">Energy check:<br>'+c.a.map(function(a){
+      var s=energyShortfall(a.c,f.energies);
+      return costDots(a.c)+" "+esc(a.n)+": "+(s===0?"ready ✓":"needs "+s+" more ⚡ attached");
+    }).join("<br>")+"</div>";
+  }
   var d=detailShell(c,"",extra);
 }
 /* ---------- trainer / energy card effects (simplified from real text) ---------- */

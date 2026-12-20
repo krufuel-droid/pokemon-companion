@@ -56,15 +56,17 @@
 #sprite-duel-root .eorb-b{width:14px;height:14px;border-width:1.5px}
 #sprite-duel-root .eorb-b::after{width:5px;height:5px}
 #sprite-duel-root .cardbody{border:3px solid #221a30;border-radius:12px;padding:26px 10px 9px;margin-top:-22px;position:relative;z-index:2;box-shadow:0 5px 0 rgba(0,0,0,.35)}
-#sprite-duel-root .cardbody .nm{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-#sprite-duel-root .cardbody .nm b{font-size:16px;line-height:1.1}
+#sprite-duel-root .cardbody .nm{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+#sprite-duel-root .cardbody .nm b{font-size:16px;line-height:1.1;min-width:0;overflow-wrap:anywhere}
 #sprite-duel-root .cardbody .nm .hpnum{font-family:"Press Start 2P",monospace;font-size:10px;white-space:nowrap}
-#sprite-duel-root .meta{font-size:11px;font-weight:800;opacity:.85;margin-top:2px}
+#sprite-duel-root .meta{font-size:11px;font-weight:800;opacity:.85;margin-top:2px;overflow-wrap:anywhere}
 #sprite-duel-root .epips{display:flex;gap:3px;align-items:center;margin-top:5px;flex-wrap:wrap}
 #sprite-duel-root .epip{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,.5);display:inline-block}
 #sprite-duel-root .epips small{font-weight:900;font-size:11px}
-#sprite-duel-root .atkline{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.45);border-radius:7px;padding:4px 7px;margin-top:5px}
+#sprite-duel-root .atkline{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.45);border-radius:7px;padding:4px 7px;margin-top:5px;flex-wrap:wrap;align-items:center}
 #sprite-duel-root .atkline.locked{opacity:.55}
+#sprite-duel-root .atkline .atkmain{min-width:0;overflow-wrap:anywhere}
+#sprite-duel-root .atkline .need{font-weight:900;font-size:11.5px;white-space:nowrap;background:rgba(34,26,48,.85);color:#ffe9a8;border-radius:999px;padding:2px 7px}
 #sprite-duel-root .atkline .dmg{font-family:"Press Start 2P",monospace;font-size:9px}
 #sprite-duel-root .hpbar-wrap{margin-top:6px;display:flex;align-items:center;gap:8px}
 #sprite-duel-root .hpbar{flex:1;height:6px;border:2px solid #221a30;border-radius:999px;background:#574f42;overflow:hidden}
@@ -75,10 +77,10 @@
 #sprite-duel-root .bcard{width:104px;border:3px solid #221a30;border-radius:10px;padding:4px 5px 6px;position:relative;color:#2e2438;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 #sprite-duel-root .bcard .spr{height:46px;display:flex;align-items:flex-end;justify-content:center;position:relative}
 #sprite-duel-root .bcard .spr img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated}
-#sprite-duel-root .bcard .bn{font-size:11px;font-weight:900;line-height:1.15;display:block;margin-top:1px}
+#sprite-duel-root .bcard .bn{font-size:11px;font-weight:900;line-height:1.15;display:block;margin-top:1px;overflow-wrap:anywhere}
 #sprite-duel-root .bcard .bhp{height:4px;border:1.5px solid #221a30;border-radius:99px;background:#574f42;overflow:hidden;margin-top:3px}
 #sprite-duel-root .bcard .bhp i{display:block;height:100%;background:var(--hp-green);transition:width .6s}
-#sprite-duel-root .bcard .be{font-size:10px;font-weight:900}
+#sprite-duel-root .bcard .be{font-size:10px;font-weight:900;display:block;overflow-wrap:anywhere}
 #sprite-duel-root .bench-label{font-family:"Press Start 2P",monospace;font-size:8px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.5);text-align:center;margin-top:8px}
 #sprite-duel-root .targetable{outline:4px solid var(--yellow);outline-offset:2px;animation:pulse .8s infinite alternate}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.045)}}
@@ -122,8 +124,8 @@
 #sprite-duel-root .atk-btn{flex:1 1 150px;border:3px solid #221a30;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;padding:9px 11px;text-align:left;box-shadow:0 4px 0 #221a30;min-height:52px}
 #sprite-duel-root .atk-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #221a30}
 #sprite-duel-root .atk-btn:disabled{opacity:.5;cursor:default}
-#sprite-duel-root .atk-btn b{display:block;font-size:15px}
-#sprite-duel-root .atk-btn small{opacity:.92;font-weight:700}
+#sprite-duel-root .atk-btn b{display:block;font-size:15px;overflow-wrap:anywhere}
+#sprite-duel-root .atk-btn small{opacity:.92;font-weight:700;overflow-wrap:anywhere;line-height:1.5}
 #sprite-duel-root .atk-btn .big{font-family:"Press Start 2P",monospace;font-size:11px;float:right;margin-top:3px}
 #sprite-duel-root .util-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #sprite-duel-root .util-btn{flex:1 1 120px;border:3px solid #221a30;border-radius:12px;background:#fff3cf;color:#2e2438;font-weight:900;font-size:14px;padding:10px;cursor:pointer;box-shadow:0 4px 0 #221a30;min-height:48px}
@@ -134,22 +136,25 @@
 #sprite-duel-root .hand-head h2{font-family:"Press Start 2P",monospace;font-size:11px;margin:0;line-height:1.6}
 #sprite-duel-root .hand-head p{margin:0;font-size:12.5px;font-weight:800;opacity:.8}
 #sprite-duel-root .hand{display:block}
-#sprite-duel-root .fanrow{display:flex;justify-content:center;align-items:flex-start;padding:28px 2px 18px}
-#sprite-duel-root .fanrow + .fanrow{padding-top:14px}
-#sprite-duel-root .hand .hcard{flex:none;height:206px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
-#sprite-duel-root .hand .hcard:hover,#sprite-duel-root .hand .hcard:focus-visible,#sprite-duel-root .hand .hcard.sel{transform:rotate(0deg) translateY(-24px) scale(1.05)!important;z-index:60!important;box-shadow:0 10px 0 rgba(34,26,48,.45)}
+#sprite-duel-root .fanrow{display:flex;justify-content:center;align-items:flex-start;padding:40px 2px 24px}
+#sprite-duel-root .fanrow + .fanrow{padding-top:22px}
+#sprite-duel-root .hand .hcard{flex:none;height:auto;min-height:206px;overflow:visible;transition:transform .18s ease,box-shadow .18s ease}
+#sprite-duel-root .hand .hcard:hover,#sprite-duel-root .hand .hcard:focus-visible,#sprite-duel-root .hand .hcard.sel{transform:rotate(0deg) translateY(-30px) scale(1.18)!important;z-index:90!important;box-shadow:0 12px 22px rgba(34,26,48,.5)}
 #sprite-duel-root .hand .spk{left:6px;right:auto}
-@media (max-width:430px){#sprite-duel-root .hand .hcard{height:198px}}
 #sprite-duel-root .hcard{border:3px solid #221a30;border-radius:13px;padding:8px;cursor:pointer;position:relative;text-align:left;width:100%;box-shadow:0 4px 0 rgba(34,26,48,.55);font-family:inherit;color:#2e2438;min-height:44px;display:block}
 #sprite-duel-root .hcard.sel{outline:4px solid var(--yellow);outline-offset:1px}
 #sprite-duel-root .hcard .spr{display:flex;justify-content:center;height:74px;align-items:flex-end}
 #sprite-duel-root .hcard .spr img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated}
-#sprite-duel-root .hcard .nm{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
-#sprite-duel-root .hcard .nm b{font-size:14.5px;line-height:1.15}
-#sprite-duel-root .hcard .nm span{font-family:"Press Start 2P",monospace;font-size:8.5px;white-space:nowrap}
-#sprite-duel-root .hcard .tp{font-size:11px;font-weight:900;opacity:.85;display:block}
-#sprite-duel-root .hcard .at{font-size:12px;font-weight:800;background:rgba(255,255,255,.5);border-radius:6px;padding:3px 6px;margin-top:4px;display:flex;justify-content:space-between;gap:4px}
-#sprite-duel-root .hcard .setid{font-size:10px;font-weight:800;opacity:.65;margin-top:5px;display:block}
+#sprite-duel-root .hcard .nm{display:flex;justify-content:space-between;gap:5px;align-items:baseline;flex-wrap:wrap}
+#sprite-duel-root .hcard .nm b{font-size:14.5px;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+#sprite-duel-root .hcard .nm span{font-family:"Press Start 2P",monospace;font-size:8.5px;white-space:normal;line-height:1.5}
+#sprite-duel-root .hcard .tp{font-size:11px;font-weight:900;opacity:.85;display:block;overflow-wrap:anywhere}
+#sprite-duel-root .hcard .at{font-size:12px;font-weight:800;background:rgba(255,255,255,.5);border-radius:6px;padding:3px 6px;margin-top:4px;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;align-items:center}
+#sprite-duel-root .hcard .at .atnm{min-width:0;overflow-wrap:anywhere}
+#sprite-duel-root .hcard .at .atdmg{white-space:nowrap}
+#sprite-duel-root .hcard .setid{font-size:10px;font-weight:800;opacity:.65;margin-top:5px;display:block;overflow-wrap:anywhere}
+#sprite-duel-root .hcard .eff{overflow-wrap:anywhere}
+#sprite-duel-root .cost{white-space:nowrap;flex:none}
 #sprite-duel-root .hcard .scanthumb{display:flex;justify-content:center;height:74px;align-items:center}
 #sprite-duel-root .hcard .scanthumb img{height:72px;border-radius:5px;border:2px solid rgba(0,0,0,.35)}
 #sprite-duel-root .hcard .eff{font-size:12px;font-weight:900;background:rgba(255,255,255,.55);border-radius:6px;padding:4px 6px;margin-top:5px;display:block;line-height:1.35}
@@ -162,10 +167,11 @@
 #sprite-duel-root .detail.show{display:block}
 #sprite-duel-root .detail .row{display:flex;gap:12px}
 #sprite-duel-root .detail img.scan{width:118px;border-radius:8px;border:2px solid #221a30;flex:none;align-self:flex-start;background:#ddd}
-#sprite-duel-root .detail h3{margin:0 0 2px;font-size:19px}
-#sprite-duel-root .detail .sub{font-size:12px;font-weight:800;opacity:.8;line-height:1.5}
-#sprite-duel-root .detail .flav{font-style:italic;font-size:13.5px;margin-top:7px;line-height:1.45}
-#sprite-duel-root .detail .atkd{font-size:13.5px;font-weight:700;margin-top:6px;line-height:1.55}
+#sprite-duel-root .detail h3{margin:0 0 2px;font-size:19px;overflow-wrap:anywhere}
+#sprite-duel-root .detail .sub{font-size:12px;font-weight:800;opacity:.8;line-height:1.5;overflow-wrap:anywhere}
+#sprite-duel-root .detail .flav{font-style:italic;font-size:13.5px;margin-top:7px;line-height:1.45;overflow-wrap:anywhere}
+#sprite-duel-root .detail .atkd{font-size:13.5px;font-weight:700;margin-top:6px;line-height:1.55;overflow-wrap:anywhere}
+#sprite-duel-root .detail .row>div{min-width:0}
 #sprite-duel-root .detail .effbox{font-size:13.5px;font-weight:900;background:#ffeeb0;border:2.5px solid #221a30;border-radius:9px;padding:7px 9px;margin-top:8px;line-height:1.45}
 #sprite-duel-root .detail .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
 #sprite-duel-root .big-btn{border:3px solid #221a30;border-radius:12px;font-weight:900;font-size:15px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 0 #221a30;min-height:48px;background:#fff3cf;color:#2e2438}
@@ -296,3 +302,19 @@
 #sprite-duel-root .hcard{box-shadow:0 8px 14px rgba(0,0,0,.4)}
 /* The table edge below the mat, where the fanned hand is held */
 #sprite-duel-root .hand{background:linear-gradient(180deg,#5a4030,#43301f);border:3px solid #2c1e10;border-radius:16px;box-shadow:inset 0 3px 10px rgba(0,0,0,.5);margin-top:6px;padding:16px 8px 18px}
+
+/* --- Readability pass (Amanda: "Words are cut off. I don't know how much
+   energy I need to attach") — nothing in the game clips or truncates text:
+   long names and card text wrap inside their card instead of running off
+   the edge, and every attack shows its Energy cost as type dots. --- */
+#sprite-duel-root .stadium-card{overflow-wrap:anywhere}
+#sprite-duel-root .stadium-card small{overflow-wrap:anywhere}
+#sprite-duel-root .bld-card .nm,#sprite-duel-root .bld-card .sub2{overflow-wrap:anywhere}
+#sprite-duel-root .drow .dn{min-width:0;overflow-wrap:anywhere}
+#sprite-duel-root .saved-row .sn,#sprite-duel-root .top-row .sn,#sprite-duel-root .top-row .sd{overflow-wrap:anywhere}
+#sprite-duel-root .pool-item{min-width:0;overflow-wrap:anywhere}
+#sprite-duel-root .flag{overflow-wrap:anywhere}
+#sprite-duel-root .log-lines{overflow-wrap:anywhere}
+#sprite-duel-root .epips small{line-height:1.45}
+#sprite-duel-root .detail .effbox{overflow-wrap:anywhere}
+#sprite-duel-root .hand-head p{overflow-wrap:anywhere}
