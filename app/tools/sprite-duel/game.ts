@@ -370,6 +370,24 @@ function renderFlags(){
     +'<span class="flag">Turn '+S.turn+"</span>"
     +(S.turn===1?'<span class="flag">First turn: no attacking</span>':"");
 }
+/* Can this Trainer card be played right now, on the player's turn?
+   Mirrors the gating in supportButtons() below. Energy is excluded:
+   it has its own tap-to-attach flow. Used to put a clear ▶ PLAY strip
+   on the card itself in the hand — Trainer play used to live only on a
+   button inside the detail panel, and Amanda couldn't find a way to
+   play any Supporter/Item/Stadium/Tool at all. */
+function trainerPlayableNow(c){
+  if(!c||isPokemon(c))return false;
+  var cat=catOf(c),eff=c.eff;
+  if(cat==="Energy")return false;
+  if(cat==="Supporter"&&S.flags&&S.flags.supporter)return false;
+  if(cat==="Stadium"&&S.flags&&S.flags.stadium)return false;
+  if((eff.kind==="heal"||eff.kind==="charge"||eff.kind==="boost"||eff.kind==="shield")&&!S.p.active)return false;
+  if(eff.kind==="switch"&&(!S.p.active||!S.p.bench.length))return false;
+  if(eff.kind==="gust"&&!S.c.bench.length)return false;
+  if(eff.kind==="revive"&&!S.p.discard.some(isPokemon))return false;
+  return true;
+}
 function handCardHTML(c,i){
   var bg=isPokemon(c)?(CARD_BG[c.t[0]]||CARD_BG.Colorless):supBG(c);
   var inner="";
@@ -388,9 +406,13 @@ function handCardHTML(c,i){
       +'<span class="eff">▶ '+esc(c.eff.label)+"</span>"
       +'<span class="setid">Real TCG card • '+esc(c.id)+" • "+esc(c.r)+"</span>";
   }
+  var playtag="";
+  if(!isPokemon(c)&&S.phase==="player"&&!S.busy&&!S.mode&&trainerPlayableNow(c)){
+    playtag='<span class="playtag" data-play="'+i+'" role="button" aria-label="Play '+esc(c.n)+'">▶ PLAY '+esc(catOf(c)).toUpperCase()+"</span>";
+  }
   return '<button class="hcard'+(S.sel===i?" sel":"")+'" data-hand="'+i+'" style="background:'+bg+'" aria-label="'+esc(c.n)+(isPokemon(c)?", "+c.hp+" HP":", "+catOf(c))+'">'
     +'<span class="spk" data-spk="'+i+'" role="button" aria-label="Read '+esc(c.n)+' aloud">'+speakerSVG()+"</span>"
-    +inner+"</button>";
+    +inner+playtag+"</button>";
 }
 function renderHand(){
   var el=document.getElementById("hand");
@@ -436,16 +458,28 @@ function renderHand(){
   el.querySelectorAll("[data-spk]").forEach(function(btn){
     btn.addEventListener("click",function(e){e.stopPropagation();speakCard(S.p.hand[+btn.getAttribute("data-spk")]);});
   });
+  el.querySelectorAll("[data-play]").forEach(function(tag){
+    tag.addEventListener("click",function(e){
+      e.stopPropagation();
+      if(S.phase==="player"&&!S.busy&&!S.mode)playSupport(+tag.getAttribute("data-play"));
+    });
+  });
 }
 function renderAttacks(){
+  /* All main actions live together in the one action row (#atkBtns):
+     Begin Duel during setup, then attacks + Retreat + End Turn during
+     play. The old layout stranded Begin Duel alone in the secondary
+     #utilBtns row, away from the buttons Amanda uses for everything
+     else — she asked for it "with the other buttons". #utilBtns stays
+     in the markup but is kept empty. */
   var el=document.getElementById("atkBtns"),u=document.getElementById("utilBtns");
   el.innerHTML="";u.innerHTML="";
   if(S.phase==="setup"){
     var b=document.createElement("button");
-    b.className="util-btn end";b.textContent=S.p.active?"▶ Begin Duel!":"Choose an Active Pokémon first";
+    b.className="atk-btn begin";b.textContent=S.p.active?"▶ Begin Duel!":"Choose an Active Pokémon first";
     b.disabled=!S.p.active;
     b.addEventListener("click",beginDuel);
-    u.appendChild(b);return;
+    el.appendChild(b);return;
   }
   if(S.phase!=="player"||S.over)return;
   if(S.p.active&&S.c.active){
@@ -464,17 +498,17 @@ function renderAttacks(){
   rb.className="util-btn";rb.textContent="↩ Retreat"+(S.p.active?" (cost "+S.p.active.card.rc.length+" Energy)":"");
   rb.disabled=S.busy||!S.p.active||!S.p.bench.length||(S.flags&&S.flags.retreat);
   rb.addEventListener("click",startRetreat);
-  u.appendChild(rb);
+  el.appendChild(rb);
   var eb=document.createElement("button");
   eb.className="util-btn end";eb.textContent="End Turn ▶";
   eb.disabled=S.busy;
   eb.addEventListener("click",function(){if(!S.busy)cpuTurn();});
-  u.appendChild(eb);
+  el.appendChild(eb);
   if(S.mode){
     var cb=document.createElement("button");
     cb.className="util-btn";cb.textContent="✕ Cancel";
     cb.addEventListener("click",function(){var pt=S.mode&&S.mode.prevTurn;S.mode=null;hideDetail();renderAll();if(pt)setTurn(pt);addLog("Cancelled.");});
-    u.appendChild(cb);
+    el.appendChild(cb);
   }
 }
 function renderAll(){renderField();renderHand();renderAttacks();renderFlags();}
@@ -578,6 +612,7 @@ function showHandDetail(c,i){
     if(!isPokemon(c))btns+=supportButtons(c,i);
   }
   if(phase==="setup"&&!isBasic(c)&&isPokemon(c))btns+='<span style="font-weight:800;align-self:center">Only Basic Pokémon can be played during setup — this one evolves later.</span>';
+  if(phase==="setup"&&!isPokemon(c))btns+='<span style="font-weight:800;align-self:center">Trainer and Energy cards are played on your turn, after you hit ▶ Begin Duel. On your turn, tap the ▶ PLAY strip on the card itself.</span>';
   var d=detailShell(c,btns,"",place?{canActive:place.canActive,canBench:place.canBench,autoOpen:phase==="setup",onPlace:function(where){
     if(where==="active")setupSetActive(i);else playToBench(i);
   }}:null);
