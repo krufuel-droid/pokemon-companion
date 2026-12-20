@@ -197,6 +197,7 @@
 #sprite-duel-root .big-btn.listen{display:inline-flex;gap:8px;align-items:center}
 #sprite-duel-root .big-btn.listen svg{width:19px;height:19px}
 #sprite-duel-root .big-btn:disabled{opacity:.5}
+#sprite-duel-root .detail .btns .big-btn small{font-weight:700;opacity:.92;line-height:1.5;overflow-wrap:anywhere}
 @media (max-width:430px){#sprite-duel-root .detail img.scan{width:92px}#sprite-duel-root .detail .scanwrap{width:92px}#sprite-duel-root .detail .setas-opt{min-width:76px;font-size:13px;padding:8px 6px}}
 #sprite-duel-root .banner{display:none;margin-top:12px;border:4px solid #221a30;border-radius:14px;padding:14px;text-align:center;background:var(--yellow);color:#221a30}
 #sprite-duel-root .banner.show{display:block}

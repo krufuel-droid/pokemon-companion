@@ -465,6 +465,39 @@ function renderHand(){
     });
   });
 }
+/* The explanatory line under every attack button — why it can or can't
+   be used right now. Shared by the action row (#atkBtns) and the attack
+   buttons in the Active Pokémon's detail view, so both paths to attack
+   always say the same thing. */
+function attackNote(a,energies){
+  var ok=canPay(a.c,energies)&&S.turn>1;
+  if(S.turn<=1)return "No attacking on the first turn";
+  if(ok)return a.d+" damage • ends your turn";
+  return "Costs "+a.c.join(", ")+" • you have "+energies.length+" ⚡ attached, needs "+energyShortfall(a.c,energies)+" more";
+}
+function anyAttackPayable(){
+  if(S.phase!=="player"||S.over||S.busy||!S.p.active||!S.c.active||S.turn<=1)return false;
+  return S.p.active.card.a.some(function(a){return canPay(a.c,S.p.active.energies);});
+}
+/* The attack row sits under the battle log, and attaching Energy scrolls
+   the mat (#screen) into view — which left the action row ~300px above
+   the viewport, so Amanda could see no attack button anywhere even
+   though the buttons rendered fine. A control that exists but is
+   off-screen counts as broken: when an attack first becomes payable, or
+   a turn starts with one already payable, bring #atkBtns into view.
+   Never scroll on every render, and never yank the scroll while Amanda
+   is targeting an Energy attach (S.mode) or reading a card detail. */
+var lastAtkPayable=false,atkScrollWanted=false;
+function maybeScrollAttacks(){
+  var now=anyAttackPayable();
+  var fire=now&&(atkScrollWanted||!lastAtkPayable);
+  lastAtkPayable=now;atkScrollWanted=false;
+  if(!fire||S.mode)return;
+  var d=document.getElementById("detail");
+  if(d&&d.className.indexOf("show")>=0)return;
+  var el=document.getElementById("atkBtns");
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
 function renderAttacks(){
   /* All main actions live together in the one action row (#atkBtns):
      Begin Duel during setup, then attacks + Retreat + End Turn during
@@ -488,8 +521,7 @@ function renderAttacks(){
       var ok=canPay(a.c,S.p.active.energies)&&S.turn>1;
       var btn=document.createElement("button");
       btn.className="atk-btn";btn.disabled=S.busy||!ok;
-      btn.innerHTML="<span class='big'>"+esc(a.dl)+"</span><b>"+esc(a.n)+"</b><small>"+costDots(a.c)+" "
-        +(S.turn<=1?"No attacking on the first turn":(ok?a.d+" damage • ends your turn":"Costs "+a.c.join(", ")+" • you have "+S.p.active.energies.length+" ⚡ attached, needs "+energyShortfall(a.c,S.p.active.energies)+" more"))+"</small>";
+      btn.innerHTML="<span class='big'>"+esc(a.dl)+"</span><b>"+esc(a.n)+"</b><small>"+costDots(a.c)+" "+attackNote(a,S.p.active.energies)+"</small>";
       btn.addEventListener("click",function(){playerAttack(i);});
       el.appendChild(btn);
     });
@@ -511,7 +543,7 @@ function renderAttacks(){
     el.appendChild(cb);
   }
 }
-function renderAll(){renderField();renderHand();renderAttacks();renderFlags();}
+function renderAll(){renderField();renderHand();renderAttacks();renderFlags();maybeScrollAttacks();}
 /* ---------- inspect & detail ---------- */
 function hideDetail(){document.getElementById("detail").className="detail";}
 function selectHandCard(i){
@@ -775,7 +807,22 @@ function showInPlayDetail(f,who){
       return costDots(a.c)+" "+esc(a.n)+": "+(s===0?"ready ✓":"needs "+s+" more ⚡ attached");
     }).join("<br>")+"</div>";
   }
-  var d=detailShell(c,"",extra);
+  /* Second visible path to attack: your own Active's detail view carries
+     the same attack buttons as the action row, with the same enabled /
+     disabled logic and the same explanatory text. The action row alone
+     stranded Amanda once already — it can sit off-screen after the mat
+     scrolls, while this view is right in front of her. */
+  var btns="";
+  if(who==="player"&&f===S.p.active&&S.phase==="player"&&!S.over){
+    c.a.forEach(function(a,i){
+      var ok=canPay(a.c,f.energies)&&S.turn>1;
+      btns+='<button class="big-btn play" data-atk="'+i+'"'+((S.busy||!ok)?" disabled":"")+">⚔ "+esc(a.n)+"<br><small>"+costDots(a.c)+" "+attackNote(a,f.energies)+"</small></button>";
+    });
+  }
+  var d=detailShell(c,btns,extra);
+  d.querySelectorAll("[data-atk]").forEach(function(b){
+    b.addEventListener("click",function(){playerAttack(+b.getAttribute("data-atk"));});
+  });
 }
 /* ---------- trainer / energy card effects (simplified from real text) ---------- */
 function drawCards(side,n,label){
@@ -1018,6 +1065,7 @@ function startPlayerTurn(fromPromotion){
   if(S.p.deck.length===0){endGame(false,"You couldn't draw a card at the start of your turn — your deck ran out!");renderAll();return;}
   drawCards(S.p,1);
   setTurn("YOUR TURN "+S.turn+" — PLAY CARDS, THEN ATTACK");
+  atkScrollWanted=true; /* if an attack is already payable, show the buttons */
   renderAll();
 }
 function cpuTurn(){
