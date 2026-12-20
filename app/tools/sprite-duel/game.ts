@@ -47,8 +47,8 @@ function pokemonSpeech(c){
   var t=c.n+". "+(c.t.join(" and ")||"Colorless")+" type. "+c.hp+" HP. "+(c.s||"")+" Pokémon. Card "+c.id+", "+(c.r||"")+". ";
   if(c.ef)t+="Evolves from "+c.ef+". ";
   t+="Attacks: ";
-  for(var i=0;i<c.a.length;i++){var a=c.a[i];t+=a.n+", costs "+(a.c.join(", ")||"nothing")+", "+a.d+" damage"+(a.x?". "+a.x:"")+"  ";}
-  if(c.rc&&c.rc.length)t+="Retreat cost: "+c.rc.length+". ";else t+="Retreat cost: free. ";
+  for(var i=0;i<c.a.length;i++){var a=c.a[i];t+=a.n+", costs "+costSpeech(a.c)+", "+a.d+" damage"+(a.x?". "+a.x:"")+"  ";}
+  if(c.rc&&c.rc.length)t+="Retreat cost: "+costSpeech(c.rc)+". ";else t+="Retreat cost: free. ";
   if(c.w)t+="Weakness: "+c.w+". ";
   if(c.rs&&c.rs.length)t+="Resistance: "+c.rs.map(function(r){return r.t+" "+r.v;}).join(", ")+". ";
   if(c.f)t+=c.f;
@@ -61,26 +61,48 @@ function supportSpeech(c){
   return t;
 }
 function cardSpeech(c){return isPokemon(c)?pokemonSpeech(c):supportSpeech(c);}
-function speak(text){
+/* Energy costs are spoken in short counted form: count per type,
+   count + type name, comma separated — "3 colorless", "2 grass, 1 colorless". */
+function costSpeech(cost){
+  if(!cost||!cost.length)return "no Energy";
+  var counts={},order=[];
+  for(var i=0;i<cost.length;i++){var t=cost[i];if(!(t in counts)){counts[t]=0;order.push(t);}counts[t]++;}
+  return order.map(function(t){return counts[t]+" "+t.toLowerCase();}).join(", ");
+}
+/* Read-aloud toggle state: starting a read remembers which card is being
+   read; asking for the SAME card again stops the talking instead of
+   restarting it. Asking for a different card cancels the old read first
+   (speak() always cancels before speaking). */
+var speakSeq=0,activeSpeakKey=null;
+function speak(text,key){
   if(!("speechSynthesis" in window)){addLog("This browser doesn't have text-to-speech, sorry!");return;}
   window.speechSynthesis.cancel();
+  var mySeq=++speakSeq;activeSpeakKey=key||null;
   var u=new SpeechSynthesisUtterance(text);u.rate=1.0;u.pitch=1.0;
   var stopBtn=document.getElementById("stopSpeak");
-  u.onend=u.onerror=function(){stopBtn.style.display="none";};
+  u.onend=u.onerror=function(){if(mySeq===speakSeq){activeSpeakKey=null;stopBtn.style.display="none";}};
   stopBtn.style.display="";
   window.speechSynthesis.speak(u);
 }
-function speakCard(c){speak(cardSpeech(c));}
-document.getElementById("stopSpeak").addEventListener("click",function(){
+function stopSpeaking(){
+  speakSeq++;activeSpeakKey=null;
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
-  this.style.display="none";
+  document.getElementById("stopSpeak").style.display="none";
+}
+function speakCard(c){
+  var key="card:"+c.id;
+  if(activeSpeakKey===key){stopSpeaking();return;}
+  speak(cardSpeech(c),key);
+}
+document.getElementById("stopSpeak").addEventListener("click",function(){
+  stopSpeaking();
 });
 var speechToggle=document.getElementById("speechToggle");
 speechToggle.addEventListener("click",function(){
   readOnTap=!readOnTap;
   this.setAttribute("aria-pressed",readOnTap?"true":"false");
   this.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg> Read on tap: '+(readOnTap?"ON":"OFF");
-  if(!readOnTap&&"speechSynthesis" in window){window.speechSynthesis.cancel();document.getElementById("stopSpeak").style.display="none";}
+  if(!readOnTap)stopSpeaking();
   addLog(readOnTap?"Read-on-tap is ON. Tap any card and I'll read it out.":"Read-on-tap is OFF. The speaker button still reads a card any time.");
 });
 /* ---------- retro blips ---------- */
@@ -514,7 +536,15 @@ function detailShell(c,btnsHTML,extraHTML,place){
       toggleSetAs();
     });
     wrap.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleSetAs();}});
+    /* During setup the SET AS choice is the whole point of this view:
+       open it straight away so the way to set an Active is on screen,
+       not hidden behind a second tap Amanda has to discover. */
+    if(place.autoOpen&&ov)ov.hidden=false;
   }
+  /* The card view sits above the hand on the page; on a phone it can open
+     off-screen, leaving no visible way to place the card. Bring it into
+     view every time it opens. */
+  if(d.scrollIntoView)d.scrollIntoView({behavior:"smooth",block:"nearest"});
   return d;
 }
 function showHandDetail(c,i){
@@ -536,7 +566,7 @@ function showHandDetail(c,i){
     if(!isPokemon(c))btns+=supportButtons(c,i);
   }
   if(phase==="setup"&&!isBasic(c)&&isPokemon(c))btns+='<span style="font-weight:800;align-self:center">Only Basic Pokémon can be played during setup — this one evolves later.</span>';
-  var d=detailShell(c,btns,"",place?{canActive:place.canActive,canBench:place.canBench,onPlace:function(where){
+  var d=detailShell(c,btns,"",place?{canActive:place.canActive,canBench:place.canBench,autoOpen:phase==="setup",onPlace:function(where){
     if(where==="active")setupSetActive(i);else playToBench(i);
   }}:null);
   d.querySelectorAll("[data-act]").forEach(function(b){
