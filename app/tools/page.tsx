@@ -199,6 +199,11 @@ const FUN: Tool[] = [
     title: "Pokémon of the Day Archive",
     desc: "A calendar of past Pokémon-of-the-Day picks — browse by month, tap any day to visit that Pokémon's page.",
   },
+  {
+    href: "/tools/sprite-duel",
+    title: "Sprite Duel Pokémon",
+    desc: "A real-rules Pokémon TCG duel on a playmat, in the style of the old handheld games — play a card and its sprite stands on it. 60-card decks, prizes, evolution, deck building, and famous Top Decks.",
+  },
 ];
 
 const TRACKERS: Tool[] = [

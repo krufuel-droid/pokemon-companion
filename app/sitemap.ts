@@ -60,6 +60,7 @@ const TOOL_SLUGS = [
   "saved-calcs",
   "shiny-odds",
   "speed-tiers",
+  "sprite-duel",
   "tcg-collection",
   "team-archetype",
   "team-builder",
