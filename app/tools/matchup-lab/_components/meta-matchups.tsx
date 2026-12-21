@@ -10,7 +10,7 @@ import {
   abilityDefenseMult,
   abilityNote,
 } from "@/lib/data/ability-effects";
-import { AbilitySelect, TeraSelect } from "../_components/battle-selectors";
+import { AbilitySelect, TeraSelect } from "../../_components/battle-selectors";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -124,7 +124,7 @@ const CELL_DOT: Record<Verdict, string> = {
   unfavorable: "bg-red-500",
 };
 
-export default function MetaMatchupsPage() {
+export function MetaMatchups() {
   const mons = useMemo(buildMatrix, []);
   const [sel, setSel] = useState<{ r: number; c: number } | null>(null);
   const [showTuning, setShowTuning] = useState(false);
@@ -154,15 +154,7 @@ export default function MetaMatchupsPage() {
   }, [sel, mons, abilities, teras]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Meta Matchup Matrix
-      </h1>
-      <p className="mt-2 max-w-3xl text-slate-500 dark:text-slate-400">
-        The 12 most-used Regulation M-C Pokémon, attacker rows × defender
-        columns. Each cell compares STAB types both ways — tap any cell for the
-        breakdown.
-      </p>
+    <div>
 
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
         {(

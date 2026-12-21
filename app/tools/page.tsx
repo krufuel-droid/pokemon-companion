@@ -39,64 +39,19 @@ const CALCULATORS: Tool[] = [
 
 const TEAM_TOOLS: Tool[] = [
   {
-    href: "/tools/team-weakness",
-    title: "Team Weakness Analyzer",
-    desc: "Add up to 6 Pokémon and spot shared weaknesses, immunities, and STAB coverage gaps.",
+    href: "/tools/team-builder",
+    title: "Team Builder",
+    desc: "Draft a 6-Pokémon team with full sets, then dig into the built-in deep dives — weakness and coverage checks, move coverage, team archetype, and partner suggestions. Save teams, share them with a link, or send a full-set rental link.",
   },
   {
-    href: "/tools/coverage",
-    title: "Coverage Analyzer",
-    desc: "Give up to 6 Pokémon their moves and see which of the 18 types your team can hit super-effectively.",
+    href: "/tools/matchup-lab",
+    title: "Matchup Lab",
+    desc: "Three matchup tools in one: Counter Finder ranks answers to a meta threat, the Matchup Matrix grades the 12 meta staples head-to-head, and Lead Matchups scores your opening pair against theirs.",
   },
   {
-    href: "/tools/team-coverage",
-    title: "Team Coverage Checker",
-    desc: "Pick 6 Pokémon — 4x/2x defensive breakdowns per attacking type, plus which types your STABs can't touch.",
-  },
-  {
-    href: "/tools/counter-finder",
-    title: "Counter Finder",
-    desc: "Pick a meta threat (forms included) and get ranked type-based answers — who resists it and hits back super-effectively.",
-  },
-  {
-    href: "/tools/meta-matchups",
-    title: "Meta Matchup Matrix",
-    desc: "The 12 most-used Regulation M-C Pokémon in a 12×12 grid — who holds the type edge, cell by cell.",
-  },
-  {
-    href: "/tools/complete-my-core",
-    title: "Complete My Core",
-    desc: "Give it 2–4 Pokémon you love — it finds your defensive holes and coverage gaps, then ranks partners that patch both.",
-  },
-  {
-    href: "/tools/lead-matchups",
-    title: "Lead Matchup Advisor",
-    desc: "Your 2 leads vs their 2 leads — type verdicts for every pairing, speed notes, and which lead to open with.",
-  },
-  {
-    href: "/tools/ev-optimizer",
-    title: "EV Survival Optimizer",
-    desc: "How much bulk to survive that hit? Searches every HP/Def EV split for the cheapest spread that lives — 1 hit and 2 hits.",
-  },
-  {
-    href: "/tools/speed-tiers",
-    title: "Speed Tiers",
-    desc: "Who outspeeds whom — the 12 meta staples sorted by real Speed stats, with Scarf, Tailwind, paralysis, and Swift Swim toggles.",
-  },
-  {
-    href: "/tools/tera-advisor",
-    title: "Tera Type Advisor",
-    desc: "Which Tera type for your Pokémon? All 19 ranked by weaknesses removed, resists gained, and STAB — with the full type-chart breakdown.",
-  },
-  {
-    href: "/tools/move-coverage",
-    title: "Move Coverage Ranker",
-    desc: "Every damaging move your Pokémon learns, ranked by super-effective coverage against the 12 meta staples — plus the best 4-move combo.",
-  },
-  {
-    href: "/tools/popular-sets",
-    title: "Popular Sets Explorer",
-    desc: "Search any Pokémon and see the items, moves, abilities, and natures real tournament teams run — with usage percentages.",
+    href: "/tools/pokemon-workshop",
+    title: "Pokémon Workshop",
+    desc: "One Pokémon, every tuning tool: EV survival spreads, Tera type rankings, move coverage, the sets real tournament teams run, and speed tiers.",
   },
   {
     href: "/tools/meta-trends",
@@ -104,15 +59,18 @@ const TEAM_TOOLS: Tool[] = [
     desc: "Which Pokémon are rising and falling across tournaments — usage swings from the earliest to the latest archived event.",
   },
   {
-    href: "/tools/team-archetype",
-    title: "Team Archetype Analyzer",
-    desc: "Drop in 6 Pokémon and find out what kind of team it really is — sun, rain, Trick Room, hyper offense — with a commitment meter.",
-  },
-  {
     href: "/tools/tournament-prep",
     title: "Tournament Prep Mode",
     desc: "Pick your event, import your team, get a threat report against the meta — and print a cheat sheet for the venue.",
   },
+  {
+    href: "/tools/draft-assistant",
+    title: "Draft League Assistant",
+    desc: "Track your draft-league picks as they happen, see what's taken, and get next-pick suggestions that patch your weaknesses.",
+  },
+];
+
+const PLAYTHROUGH: Tool[] = [
   {
     href: "/tools/breeding",
     title: "Breeding Compatibility",
@@ -127,21 +85,6 @@ const TEAM_TOOLS: Tool[] = [
     href: "/tools/gym-run",
     title: "Gym Run Tracker",
     desc: "Pick a game and log its gyms, trials, and titans in order — your team, results, and notes, with a progress bar toward your next achievement.",
-  },
-  {
-    href: "/tools/team-builder",
-    title: "Team Builder",
-    desc: "Draft a 6-Pokémon team, check defensive weaknesses and offensive coverage, save teams, and share them with a link.",
-  },
-  {
-    href: "/tools/rental-teams",
-    title: "Rental Team Sharing",
-    desc: "Turn a team-builder team into a shareable rental link — anyone opening it sees the full team, ready to view or import.",
-  },
-  {
-    href: "/tools/draft-assistant",
-    title: "Draft League Assistant",
-    desc: "Track your draft-league picks as they happen, see what's taken, and get next-pick suggestions that patch your weaknesses.",
   },
   {
     href: "/tools/nuzlocke-encounters",
@@ -314,6 +257,7 @@ export default function ToolsIndex() {
       <div className="mt-8 space-y-4">
         <ToolDropdown id="calculators" title="Calculators" tools={CALCULATORS} />
         <ToolDropdown id="team-tools" title="Team Tools" tools={TEAM_TOOLS} />
+        <ToolDropdown id="playthrough" title="Playthrough" tools={PLAYTHROUGH} />
         <ToolDropdown id="reference" title="Reference" tools={REFERENCE} />
         <ToolDropdown id="trackers" title="Trackers" tools={TRACKERS} />
         <ToolDropdown id="fun" title="Fun" tools={FUN} />

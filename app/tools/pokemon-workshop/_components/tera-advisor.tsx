@@ -9,8 +9,8 @@ import {
   abilityDefenseMult,
   getAbilityTypeEffect,
 } from "@/lib/data/ability-effects";
-import { SpeciesPicker, TypePill } from "../_components/species-picker";
-import { AbilitySelect } from "../_components/battle-selectors";
+import { SpeciesPicker, TypePill } from "../../_components/species-picker";
+import { AbilitySelect } from "../../_components/battle-selectors";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -121,9 +121,15 @@ function summaryLine(ev: TeraEval): string {
   return bits.join(" · ");
 }
 
-export default function TeraAdvisorPage() {
-  const [mon, setMon] = useState<SpeciesIndex | null>(null);
-  const [formName, setFormName] = useState<string | null>(null);
+export function TeraAdvisor({
+  mon,
+  formName,
+  onPickMon,
+}: {
+  mon: SpeciesIndex | null;
+  formName: string | null;
+  onPickMon: (s: SpeciesIndex, formName: string | null) => void;
+}) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [ability, setAbility] = useState("None");
 
@@ -137,8 +143,7 @@ export default function TeraAdvisorPage() {
   const sprite = activeForm?.sprite ?? mon?.sprites.regular;
 
   const pickMon = (s: SpeciesIndex) => {
-    setMon(s);
-    setFormName(null);
+    onPickMon(s, null);
     setExpanded(null);
   };
 
@@ -158,14 +163,7 @@ export default function TeraAdvisorPage() {
   const abilityDesc = getAbilityTypeEffect(ability)?.desc ?? null;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Tera Type Advisor
-      </h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
-        Pick a Pokémon — every Tera type ranked by what it fixes and what it
-        costs, straight from the type chart.
-      </p>
+    <div>
 
       <div className="mt-6 max-w-md">
         <SpeciesPicker
@@ -192,7 +190,7 @@ export default function TeraAdvisorPage() {
           </span>
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => setFormName(null)}
+              onClick={() => mon && onPickMon(mon, null)}
               className={`rounded-full px-3 py-1.5 text-xs font-bold ring-1 transition ${
                 formName === null
                   ? "bg-emerald-500 text-white ring-emerald-500"
@@ -204,7 +202,7 @@ export default function TeraAdvisorPage() {
             {forms.map((f) => (
               <button
                 key={f.formName}
-                onClick={() => setFormName(f.formName)}
+                onClick={() => mon && onPickMon(mon, f.formName)}
                 className={`rounded-full px-3 py-1.5 text-xs font-bold ring-1 transition ${
                   formName === f.formName
                     ? "bg-emerald-500 text-white ring-emerald-500"
@@ -409,6 +407,6 @@ export default function TeraAdvisorPage() {
         starting point, not a verdict. Category-based abilities (Fluffy, Ice
         Scales) aren&apos;t modeled.
       </div>
-    </main>
+    </div>
   );
 }

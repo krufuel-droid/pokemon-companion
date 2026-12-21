@@ -11,8 +11,8 @@ import {
   abilityNote,
   getAbilityTypeEffect,
 } from "@/lib/data/ability-effects";
-import { SpeciesPicker, TypePill } from "../_components/species-picker";
-import { AbilitySelect } from "../_components/battle-selectors";
+import { SpeciesPicker, TypePill } from "../../_components/species-picker";
+import { AbilitySelect } from "../../_components/battle-selectors";
 
 interface Candidate {
   species: SpeciesIndex;
@@ -124,7 +124,7 @@ function scoreCandidate(
   return { candidate: c, total: def + off, defNotes, bestOffense: best, offenseAbilityNote: bestAbilityNote };
 }
 
-export default function CounterFinderPage() {
+export function CounterFinder() {
   const [threat, setThreat] = useState<SpeciesIndex | null>(null);
   const [formName, setFormName] = useState<string | null>(null);
   const [threatAbility, setThreatAbility] = useState("None");
@@ -157,14 +157,7 @@ export default function CounterFinderPage() {
   const threatAbilityDesc = getAbilityTypeEffect(threatAbility)?.desc ?? null;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Counter Finder
-      </h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
-        Pick a threat — get ranked type-based answers from the current meta.
-        Who resists it, and who hits back super-effectively.
-      </p>
+    <div>
 
       <div className="mt-6 max-w-md">
         <SpeciesPicker
@@ -336,6 +329,6 @@ export default function CounterFinderPage() {
         one-time ones (Sturdy, Disguise) aren&apos;t modeled. Use it as a
         starting point, then check the damage calc.
       </div>
-    </main>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ import { searchSpecies, type SpeciesIndex } from "@/lib/pokedex";
 import { getFormsForSpecies } from "@/lib/data/forms";
 import { META_PICKS } from "@/lib/data/champions";
 import { MOVES, type MoveEntry } from "@/lib/data/moves";
-import { SpeciesPicker, TypePill } from "../_components/species-picker";
+import { SpeciesPicker, TypePill } from "../../_components/species-picker";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -109,12 +109,17 @@ const CATEGORY_STYLES: Record<string, string> = {
   Special: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
 };
 
-export default function MoveCoveragePage() {
-  const [mon, setMon] = useState<SpeciesIndex | null>(null);
+export function MoveCoverageRanker({
+  mon,
+  onPickMon,
+}: {
+  mon: SpeciesIndex | null;
+  onPickMon: (s: SpeciesIndex) => void;
+}) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const pickMon = (s: SpeciesIndex) => {
-    setMon(s);
+    onPickMon(s);
     setExpanded(null);
   };
 
@@ -122,14 +127,7 @@ export default function MoveCoveragePage() {
   const combo = useMemo(() => bestCombo(scored), [scored]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Move Coverage Ranker
-      </h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
-        Pick a Pokémon — every damaging move it learns, ranked by
-        super-effective coverage against the 12 meta staples.
-      </p>
+    <div>
 
       <div className="mt-6 max-w-md">
         <SpeciesPicker
@@ -306,6 +304,6 @@ export default function MoveCoveragePage() {
         variable-power moves are excluded. Meta typings from the current
         Regulation M-C snapshot.
       </div>
-    </main>
+    </div>
   );
 }

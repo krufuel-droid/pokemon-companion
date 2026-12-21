@@ -74,7 +74,15 @@ function SpreadSection({
   );
 }
 
-export default function PopularSetsPage() {
+export function PopularSets({
+  externalName,
+  onNameSearched,
+}: {
+  /** Workshop-wide picked Pokémon name; when it changes, show that Pokémon. */
+  externalName?: string | null;
+  /** Called when the user searches a name inside this section. */
+  onNameSearched?: (name: string) => void;
+}) {
   const [query, setQuery] = useState("");
   const [spread, setSpread] = useState<Spread | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -128,6 +136,15 @@ export default function PopularSetsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Follow the workshop-wide Pokémon pick.
+  useEffect(() => {
+    if (externalName && externalName !== query) {
+      setQuery(externalName);
+      search(externalName);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalName]);
+
   const standardSet =
     spread && spread.moves.length > 0
       ? [
@@ -144,20 +161,14 @@ export default function PopularSetsPage() {
       : null;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Popular Sets Explorer
-      </h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
-        Search any Pokémon to see the items, moves, abilities, and natures real
-        tournament teams are actually running.
-      </p>
+    <div>
 
       <form
         className="mt-6 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           search(query);
+          onNameSearched?.(query);
         }}
       >
         <label htmlFor="popular-sets-search" className="sr-only">
@@ -192,6 +203,7 @@ export default function PopularSetsPage() {
                   onClick={() => {
                     setQuery(s);
                     search(s);
+                    onNameSearched?.(s);
                   }}
                   className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-300 transition hover:bg-amber-100 dark:bg-slate-900 dark:text-amber-200 dark:ring-amber-800 dark:hover:bg-slate-800"
                 >
@@ -250,6 +262,6 @@ export default function PopularSetsPage() {
         Percentages for items, moves, abilities, and natures are out of the
         teams running this Pokémon.
       </p>
-    </main>
+    </div>
   );
 }

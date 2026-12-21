@@ -8,9 +8,9 @@ import {
   MonPicker,
   type CandidateMon,
   type Verdict,
-} from "../_components/mon-picker";
-import { TypePill } from "../_components/species-picker";
-import { AbilitySelect, TeraSelect } from "../_components/battle-selectors";
+} from "../../_components/mon-picker";
+import { TypePill } from "../../_components/species-picker";
+import { AbilitySelect, TeraSelect } from "../../_components/battle-selectors";
 
 const CELL_BG: Record<Verdict, string> = {
   mirror: "bg-slate-100 dark:bg-slate-800",
@@ -40,7 +40,7 @@ function fmtMult(m: number): string {
   return m >= 4 ? "4×" : m >= 2 ? "2×" : m === 1 ? "1×" : m === 0 ? "0×" : "½×";
 }
 
-export default function LeadMatchupsPage() {
+export function LeadMatchups() {
   const [myA, setMyA] = useState<CandidateMon | null>(null);
   const [myB, setMyB] = useState<CandidateMon | null>(null);
   const [oppX, setOppX] = useState<CandidateMon | null>(null);
@@ -146,14 +146,7 @@ export default function LeadMatchupsPage() {
   }, [ready, rows]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">
-        Lead Matchup Advisor
-      </h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
-        Your 2 leads vs their 2 leads — type verdicts for every pairing, a
-        speed note, and which lead to open with.
-      </p>
+    <div>
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
@@ -422,6 +415,6 @@ export default function LeadMatchupsPage() {
         no EVs; Mega/form stat changes aren&apos;t modeled.
         Category-based abilities (Fluffy, Ice Scales) aren&apos;t modeled.
       </div>
-    </main>
+    </div>
   );
 }

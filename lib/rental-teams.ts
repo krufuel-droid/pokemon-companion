@@ -3,7 +3,9 @@ import type { TeamMember } from "@/app/tools/team-builder/team-builder";
 /**
  * Rental-team share links. A full team (species, nickname, item, ability,
  * nature, level, EVs, IVs, moves) is compacted to JSON and base64url-encoded
- * into `?team=` on /tools/rental-teams. No server storage — the link IS the
+ * into `?fullteam=` on /tools/team-builder. (Links originally pointed at
+ * /tools/rental-teams?team= — that route now redirects into the builder
+ * with the payload carried over.) No server storage — the link IS the
  * data, like real VGC rental teams.
  *
  * NOTE: TeamMember.speciesId uses the team builder's numeric scheme (base dex
@@ -91,9 +93,9 @@ export function encodeTeamForShare(members: TeamMember[]): string {
   return toBase64Url(JSON.stringify(members.slice(0, MAX_TEAM).map(compactMember)));
 }
 
-/** Build the full shareable rental-teams URL for a team. */
+/** Build the full shareable rental-team URL for a team (opens in the builder). */
 export function buildRentalUrl(origin: string, members: TeamMember[]): string {
-  return `${origin}/tools/rental-teams?team=${encodeTeamForShare(members)}`;
+  return `${origin}/tools/team-builder?fullteam=${encodeTeamForShare(members)}`;
 }
 
 function cleanStr(v: unknown): string | undefined {

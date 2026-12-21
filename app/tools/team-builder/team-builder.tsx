@@ -12,6 +12,13 @@ import { MOVES } from "@/lib/data/moves";
 import { buildRentalUrl, decodeSharedTeam } from "@/lib/rental-teams";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  ArchetypePanel,
+  CoverageCheckPanel,
+  MoveCoveragePanel,
+  SuggestPartnersPanel,
+  WeaknessPanel,
+} from "./panels";
 
 /** 6-char share codes. Ambiguous glyphs (0/O, 1/I/L) excluded. */
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -80,6 +87,17 @@ function searchTeamBuilder(query: string): SpeciesIndex[] {
 }
 const STORAGE_KEY = "pc-team-builder-teams";
 const MAX_TEAM = 6;
+
+/** Deep-dive panels under the builder — one per absorbed analyzer tool. */
+type DeepView = "weakness" | "coverage-check" | "move-coverage" | "archetype" | "partners";
+
+const DEEP_VIEWS: { key: DeepView; label: string }[] = [
+  { key: "weakness", label: "Weaknesses" },
+  { key: "coverage-check", label: "Coverage check" },
+  { key: "move-coverage", label: "Move coverage" },
+  { key: "archetype", label: "Archetype" },
+  { key: "partners", label: "Suggest partners" },
+];
 
 // ---------------------------------------------------------------------------
 // Team member model: a full competitive set. Every field except speciesId is
@@ -652,6 +670,19 @@ export default function TeamBuilder() {
   const [sharing, setSharing] = useState(false);
   const [importText, setImportText] = useState("");
   const [importOpen, setImportOpen] = useState(false);
+  // Deep-dive views (the former standalone analyzer tools, now panels that
+  // read this team). ?view= deep-links a specific panel — the retired tool
+  // URLs redirect here with it.
+  const [view, setView] = useState<DeepView>(() => {
+    if (typeof window === "undefined") return "weakness";
+    const v = new URLSearchParams(window.location.search).get("view");
+    return v === "coverage-check" ||
+      v === "move-coverage" ||
+      v === "archetype" ||
+      v === "partners"
+      ? v
+      : "weakness";
+  });
 
   useEffect(() => {
     if (!notice) return;
@@ -780,7 +811,7 @@ export default function TeamBuilder() {
     }
   }
 
-  /** Copy a rental-team link with FULL sets (items, moves, EVs) — opens at /tools/rental-teams. */
+  /** Copy a rental-team link with FULL sets (items, moves, EVs) — opens here in the builder. */
   async function copyRentalLink() {
     if (team.length === 0) {
       setNotice("Add at least one Pokémon to share.");
@@ -1183,6 +1214,71 @@ export default function TeamBuilder() {
           </p>
         </section>
       )}
+
+      {/* Deep-dive views — the former standalone analyzers (Team Weakness,
+          Team Coverage Checker, Coverage Analyzer, Team Archetype, Complete
+          My Core), now computed live from the team being built. */}
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
+          Deep-dive views
+        </h2>
+        <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
+          The old analyzer tools, folded in — every view reads the team above and updates
+          as you build.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Team analysis views">
+          {DEEP_VIEWS.map((v) => (
+            <button
+              key={v.key}
+              type="button"
+              role="tab"
+              aria-selected={view === v.key}
+              onClick={() => setView(v.key)}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                view === v.key
+                  ? "bg-emerald-500 text-white shadow-sm"
+                  : "bg-white text-slate-500 ring-1 ring-slate-200 hover:text-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-700"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-5">
+          {view === "weakness" && <WeaknessPanel team={members} />}
+          {view === "coverage-check" && <CoverageCheckPanel team={members} />}
+          {view === "move-coverage" &&
+            (() => {
+              const aligned = team.flatMap((m, i) => {
+                const species = BY_ID.get(m.speciesId);
+                return species ? [{ teamIndex: i, species, moves: m.moves ?? [] }] : [];
+              });
+              return (
+                <MoveCoveragePanel
+                  entries={aligned.map((e) => ({ species: e.species, moves: e.moves }))}
+                  onMovesChange={(entryIndex, names) => {
+                    const t = aligned[entryIndex];
+                    if (t) {
+                      updateMember(t.teamIndex, {
+                        moves: names.length > 0 ? names : undefined,
+                      });
+                    }
+                  }}
+                />
+              );
+            })()}
+          {view === "archetype" && <ArchetypePanel team={members} />}
+          {view === "partners" && (
+            <SuggestPartnersPanel
+              entries={team.flatMap((m) => {
+                const species = BY_ID.get(m.speciesId);
+                return species ? [{ species, ability: m.ability }] : [];
+              })}
+              onAdd={(id) => addSpecies(id)}
+            />
+          )}
+        </div>
+      </section>
 
       {/* Saved teams */}
       <section className="mt-8">

@@ -4,14 +4,14 @@ import { useMemo, useState } from "react";
 import { baseOf, clamp, combatantStats, resolveSpecies } from "@/lib/damage-calc";
 import { META_PICKS } from "@/lib/data/champions";
 import { NATURES } from "@/lib/data/natures";
-import { SpeciesPicker } from "../_components/species-picker";
+import { SpeciesPicker } from "../../_components/species-picker";
 import type { SpeciesIndex } from "@/lib/pokedex";
-import { inputCls, labelCls, sectionCls } from "../damage-calc/shared";
+import { inputCls, labelCls, sectionCls } from "../../damage-calc/shared";
 import {
   TeamSavePicker,
   savedMemberSpecies,
   type SavedTeam,
-} from "../_components/team-save-picker";
+} from "../../_components/team-save-picker";
 
 interface TierEntry {
   key: string;
@@ -84,7 +84,7 @@ const TOGGLES: { key: keyof TierEntry; label: string; hint: string }[] = [
   { key: "speedAbility", label: "×2", hint: "Swift Swim / Chlorophyll / Surge Surfer ×2" },
 ];
 
-export default function SpeedTiersPage() {
+export function SpeedTiers() {
   const [level, setLevel] = useState(50);
   const [entries, setEntries] = useState<TierEntry[]>(initialEntries);
 
@@ -141,16 +141,7 @@ export default function SpeedTiersPage() {
   const total = entries.length;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
-        Speed Tiers
-      </h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        Who outspeeds whom? Starts with the 12 Regulation M-C meta staples —
-        add or remove anything, tweak natures and EVs, flip Tailwind or
-        paralysis, and watch the order reshuffle. Gen 7+ stat formula;
-        modifiers floored per step.
-      </p>
+    <div>
 
       <div className={`${sectionCls} mt-6`}>
         <div className="flex flex-wrap items-end gap-4">

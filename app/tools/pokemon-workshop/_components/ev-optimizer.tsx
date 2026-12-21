@@ -5,14 +5,14 @@ import { calculateDamage, clamp, type StatKey } from "@/lib/damage-calc";
 import { NATURES } from "@/lib/data/natures";
 import { TYPES } from "@/lib/typechart";
 import { getSpeciesById, type SpeciesIndex } from "@/lib/pokedex";
-import { SpeciesPicker } from "../_components/species-picker";
-import { inputCls, labelCls, sectionCls } from "../damage-calc/shared";
+import { SpeciesPicker } from "../../_components/species-picker";
+import { inputCls, labelCls, sectionCls } from "../../damage-calc/shared";
 import {
   TeamSavePicker,
   savedMemberSpecies,
   type SavedTeam,
   type SavedTeamMember,
-} from "../_components/team-save-picker";
+} from "../../_components/team-save-picker";
 
 const WEATHERS = ["None", "Harsh Sunlight", "Rain", "Sandstorm", "Snow"];
 const TERRAINS = ["None", "Electric", "Grassy", "Psychic", "Mist"];
@@ -53,11 +53,15 @@ function toResult(
   };
 }
 
-export default function EVOptimizerPage() {
+export function EVOptimizer({
+  defender,
+  onDefenderChange,
+}: {
+  defender: SpeciesIndex | null;
+  onDefenderChange: (s: SpeciesIndex | null) => void;
+}) {
   // --- Defender (the one trying to survive) ---
-  const [defender, setDefender] = useState<SpeciesIndex | null>(
-    () => getSpeciesById(727) ?? null, // Incineroar
-  );
+  const setDefender = onDefenderChange;
   const [defLevel, setDefLevel] = useState(50);
   const [defNature, setDefNature] = useState("Bold");
 
@@ -173,16 +177,7 @@ export default function EVOptimizerPage() {
     `${r.hpEV} HP / ${r.defEV} ${defLabel}`;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
-        EV Survival Optimizer
-      </h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        How much bulk does your Pokémon need to survive a hit? Same Gen 7+
-        damage math as the calculator — searched over every HP / {defLabel} EV
-        split to find the cheapest spread that lives. Assumes 31 IVs and no
-        other EVs invested.
-      </p>
+    <div>
 
       {/* Team Builder import */}
       <div className={`${sectionCls} mt-5`}>
